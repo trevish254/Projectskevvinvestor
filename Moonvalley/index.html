@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#121714" />
+    <title>Moon Valley — Apartment Planar Tracking</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <main class="tracking-view" id="top" aria-label="Moon Valley apartment selector">
+      <video class="sky-video day-sky-video is-active" src="MOONVALLEY%20ASSETS/Sky.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+      <video class="sky-video night-sky-video" src="MOONVALLEY%20ASSETS/New%20sky%20night.mp4" muted loop playsinline preload="auto" aria-hidden="true"></video>
+      <div class="cinematic-copy" aria-hidden="true">
+        <h1 class="cinematic-title">MOON VALLEY</h1>
+        <div class="cinematic-taglines">
+          <span>THE HEIGHT OF LUXURY</span>
+          <span>NATURE MEETS ELEVATION</span>
+        </div>
+      </div>
+      <img class="tower-image day-image is-active" src="MOONVALLEY%20ASSETS/DAY/Day%20full%20image%20with%20everything%20intact.png" alt="" aria-hidden="true" />
+      <img class="tower-image day-detail-image is-active" src="MOONVALLEY%20ASSETS/DAY/Day%20background%20removed.png" alt="" aria-hidden="true" />
+      <img class="tower-image night-image" src="MOONVALLEY%20ASSETS/NIGHT/Night%20full%20image%20with%20everything%20intact.png" alt="" aria-hidden="true" />
+      <img class="tower-image night-detail-image" src="MOONVALLEY%20ASSETS/NIGHT/Night%20background%20removed.png" alt="" aria-hidden="true" />
+      <header class="hero-nav" aria-label="Moon Valley navigation">
+        <a class="hero-brand" href="#top" aria-label="Moon Valley home">
+          <span class="brand-mark">M</span>
+          <span class="brand-copy"><strong>MOON VALLEY</strong><small>NAIROBI · KENYA</small></span>
+        </a>
+        <div class="hero-actions">
+          <a class="nav-residence" href="apartment.html?unit=20A" data-open-residence>RESIDENCES <span>↗</span></a>
+          <a class="nav-enquiry" href="mailto:hello@moonvalley.example?subject=Moon%20Valley%20private%20viewing">PRIVATE VIEWING</a>
+          <div class="lighting-switch" role="group" aria-label="Choose day or night view">
+            <button class="lighting-option is-active" type="button" data-view="day" aria-pressed="true">Day</button>
+            <button class="lighting-option" type="button" data-view="night" aria-pressed="false">Night</button>
+          </div>
+        </div>
+      </header>
+      <svg class="apartment-map" viewBox="0 0 1376 768" preserveAspectRatio="xMidYMid slice" role="group" aria-label="Apartment areas on the tower">
+        <g class="unit-layer"></g>
+      </svg>
+      <span class="unit-connector" aria-hidden="true" hidden></span>
+      <aside class="unit-callout" aria-live="polite" hidden>
+        <div class="callout-floor"><span>FLOOR</span><strong data-callout-floor>20</strong></div>
+        <div class="callout-content">
+          <p data-callout-name>Residence</p>
+          <span data-callout-specs>2 Bed · 2 Bath · 135 m²</span>
+          <b>AVAILABILITY ON REQUEST</b>
+        </div>
+        <a href="apartment.html?unit=20A" class="callout-link" aria-label="View selected apartment details">↘</a>
+      </aside>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,45 @@
+* { box-sizing: border-box; }
+:root { color-scheme: light; font-family: Arial, Helvetica, sans-serif; color: #19191d; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+body { background: #f3eff8; }
+button, a, input { font: inherit; }
+.motion-stage { position: relative; width: 100%; height: 100%; min-height: 420px; overflow: hidden; isolation: isolate; }
+#motion-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#motion-canvas:active { cursor: grabbing; }
+.topline { position: absolute; z-index: 2; top: 0; right: 0; left: 0; display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; min-height: 66px; padding: 0 34px; border-bottom: 1px solid rgb(30 27 42 / 10%); font-size: 10px; letter-spacing: .08em; }
+.wordmark { width: fit-content; color: inherit; font-size: 13px; font-weight: 700; letter-spacing: -.035em; text-decoration: none; }
+.wordmark span { position: relative; top: -4px; margin-left: 2px; font-size: 7px; }
+.topline-note { justify-self: center; color: #6d6a72; }
+.sound-note { display: flex; align-items: center; justify-self: end; gap: 8px; padding: 0; border: 0; background: transparent; color: #6d6a72; font-size: 9px; letter-spacing: .08em; }
+.sound-note i { width: 6px; height: 6px; border-radius: 50%; background: #a441c6; }
+.scene-caption { position: absolute; z-index: 2; bottom: 91px; left: 34px; display: flex; align-items: baseline; gap: 16px; pointer-events: none; }
+.scene-index { color: #6e6a73; font-size: 10px; letter-spacing: .09em; }
+.scene-name { font-size: 12px; font-weight: 600; letter-spacing: .075em; }
+.microcopy { position: absolute; z-index: 2; right: 34px; bottom: 92px; color: #716d76; font-size: 9px; letter-spacing: .08em; line-height: 1.45; text-align: right; pointer-events: none; }
+.playback { position: absolute; z-index: 3; right: 26px; bottom: 24px; left: 26px; display: flex; align-items: center; gap: 16px; height: 42px; }
+.play-button, .fullscreen-button { display: grid; flex: 0 0 auto; width: 34px; height: 34px; place-items: center; padding: 0; border: 1px solid rgb(25 25 29 / 22%); border-radius: 50%; background: rgb(255 255 255 / 48%); color: #19191d; cursor: pointer; transition: background 160ms ease, transform 160ms ease; }
+.play-button:hover, .fullscreen-button:hover { transform: scale(1.05); background: #fff; }
+.play-button svg, .fullscreen-button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: square; stroke-linejoin: miter; }
+.play-button .play-symbol { fill: currentColor; stroke: none; }
+.timeline-wrap { position: relative; flex: 1; height: 24px; }
+.timeline-wrap input { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.timeline-track { position: absolute; top: 11px; right: 0; left: 0; height: 1px; background: rgb(25 25 29 / 30%); pointer-events: none; }
+.timeline-track span { position: relative; display: block; width: 0; height: 1px; background: #19191d; }
+.timeline-track span::after { position: absolute; top: -3px; right: -3px; width: 7px; height: 7px; border-radius: 50%; background: #19191d; content: ""; }
+.time-readout { width: 43px; color: #4c4951; font-size: 10px; font-variant-numeric: tabular-nums; }
+.fullscreen-button { border: 0; background: transparent; }
+.interaction-hint { position: absolute; z-index: 2; right: 34px; bottom: 8px; margin: 0; color: #7b7780; font-size: 8px; letter-spacing: .075em; pointer-events: none; }
+.interaction-hint span { margin-left: 5px; font-size: 13px; }
+@media (max-width: 680px) {
+  .topline { grid-template-columns: 1fr auto; min-height: 56px; padding: 0 17px; }
+  .topline-note { display: none; }
+  .scene-caption { bottom: 91px; left: 18px; gap: 10px; }
+  .scene-index { font-size: 9px; }
+  .scene-name { font-size: 10px; }
+  .microcopy { right: 18px; bottom: 91px; font-size: 7px; }
+  .playback { right: 12px; bottom: 21px; left: 12px; gap: 10px; }
+  .interaction-hint { right: 18px; bottom: 4px; font-size: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}

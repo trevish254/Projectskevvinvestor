@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#332817" />
+    <meta name="description" content="Explore a Moon Valley residence in Nairobi." />
+    <title>Moon Valley — Apartment</title>
+    <link rel="stylesheet" href="apartment.css" />
+    <script defer src="apartment.js"></script>
+  </head>
+  <body>
+    <main class="unitbers-app">
+      <section class="plan-stage" aria-label="Interactive residence floor plan">
+        <header class="topbar">
+          <a class="back-button" href="index.html" aria-label="Back to tower">‹</a>
+          <a class="unitbers-brand" href="index.html"><span class="building-mark">▥</span><strong>Moon Valley</strong><span class="brand-divider"></span><small>NAIROBI</small></a>
+          <button class="floor-locator" type="button" data-plan-view="floor" aria-label="Show full floor plan">
+            <span>View<br />Floor plan <b>→</b></span>
+            <svg viewBox="0 0 110 84" aria-hidden="true"><path d="M8 7H102V77H8zM30 7v23h28V7m0 23v24H30V30m28 0h29v24H58m-28 0H8v23h22m28-23v23h29V54"/><path d="M15 13h10v11H15zm51 0h21v11H66zM15 60h9v14h-9zm52 0h18v11H67z"/></svg>
+          </button>
+        </header>
+
+        <div class="utility-panel">
+          <div class="utility-tabs" role="tablist" aria-label="Floor plan overlays">
+            <button type="button" role="tab" data-layer="water">Water</button>
+            <button type="button" role="tab" data-layer="daylight" aria-selected="true">Daylight</button>
+            <button type="button" role="tab" data-layer="electricity">Electricity</button>
+            <button type="button" role="tab" data-layer="gas">Gas</button>
+            <button type="button" role="tab" data-layer="ac">AC</button>
+          </div>
+          <div class="utility-readout" aria-live="polite">
+            <span class="readout-label">DAYLIGHT STUDY</span>
+            <strong>East and north exposure</strong>
+            <small>Natural light shown across the residence plan.</small>
+          </div>
+        </div>
+
+        <div class="plan-canvas" id="plan-canvas">
+          <img class="plan-art apartment-render" src="apartment.png" alt="Isometric cutaway of a furnished Moon Valley apartment with living room, kitchen, bedrooms and terrace" />
+          <svg class="plan-art utility-map" viewBox="0 0 1376 768" aria-hidden="true">
+            <g class="utility-overlay" data-overlay="daylight">
+              <path d="M190 215 420 148 690 198 910 126 1110 212" fill="none" stroke="#f4d487" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 15" />
+              <g fill="#ffe6a2" stroke="#fff8d9" stroke-width="3"><circle cx="290" cy="188" r="10"/><circle cx="570" cy="177" r="10"/><circle cx="878" cy="151" r="10"/><circle cx="1082" cy="209" r="10"/></g>
+            </g>
+            <g class="utility-overlay" data-overlay="water" hidden><path d="M806 257 880 298 934 273 1002 315 1067 282 1153 337" fill="none" stroke="#48c8ff" stroke-width="7" stroke-linecap="round"/><circle cx="934" cy="273" r="9" fill="#48c8ff"/><circle cx="1067" cy="282" r="9" fill="#48c8ff"/></g>
+            <g class="utility-overlay" data-overlay="electricity" hidden><path d="M384 303 490 359 600 320 727 385 857 321 983 388 1095 336M727 385 683 473 794 534" fill="none" stroke="#ffdb76" stroke-width="5" stroke-dasharray="7 9"/><g fill="#fff1b1"><circle cx="384" cy="303" r="9"/><circle cx="727" cy="385" r="9"/><circle cx="983" cy="388" r="9"/><circle cx="794" cy="534" r="9"/></g></g>
+            <g class="utility-overlay" data-overlay="gas" hidden><path d="M704 245 773 281 830 247 881 275" fill="none" stroke="#ff9e69" stroke-width="6" stroke-dasharray="9 8"/><circle cx="704" cy="245" r="9" fill="#ffb58a"/></g>
+            <g class="utility-overlay" data-overlay="ac" hidden><path d="M344 223 505 183m220 24 114-48m-47 290 143-72m-286 128 110-59" fill="none" stroke="#8cddff" stroke-width="6" stroke-linecap="round"/><path d="m355 209-11 14 15 7m470-84 13-12 11 14m-177 323 11-16 14 9" fill="none" stroke="#d4f4ff" stroke-width="4"/></g>
+          </svg>
+          <svg class="plan-art room-hotspots" viewBox="0 0 1376 768" role="group" aria-label="Open a room view">
+            <a class="room-hotspot" href="room.html?room=living&amp;unit=20A" data-room="living" aria-label="View living room and kitchen">
+              <circle class="hotspot-hit" cx="524" cy="378" r="34"/><circle class="hotspot-ring" cx="524" cy="378" r="17"/><circle class="hotspot-core" cx="524" cy="378" r="5"/>
+              <g class="hotspot-label" transform="translate(548 351)"><rect width="130" height="27" rx="6"/><text x="12" y="18">LIVING &amp; KITCHEN</text></g>
+            </a>
+            <a class="room-hotspot" href="room.html?room=primary-bedroom&amp;unit=20A" data-room="primary-bedroom" aria-label="View primary bedroom">
+              <circle class="hotspot-hit" cx="1027" cy="411" r="34"/><circle class="hotspot-ring" cx="1027" cy="411" r="17"/><circle class="hotspot-core" cx="1027" cy="411" r="5"/>
+              <g class="hotspot-label" transform="translate(1051 384)"><rect width="139" height="27" rx="6"/><text x="12" y="18">PRIMARY BEDROOM</text></g>
+            </a>
+            <a class="room-hotspot" href="room.html?room=second-bedroom&amp;unit=20A" data-room="second-bedroom" data-room-link="second-bedroom" aria-label="View second bedroom">
+              <circle class="hotspot-hit" cx="1039" cy="518" r="34"/><circle class="hotspot-ring" cx="1039" cy="518" r="17"/><circle class="hotspot-core" cx="1039" cy="518" r="5"/>
+              <g class="hotspot-label" transform="translate(1063 491)"><rect width="133" height="27" rx="6"/><text x="12" y="18">SECOND BEDROOM</text></g>
+            </a>
+            <a class="room-hotspot" href="room.html?room=primary-bath&amp;unit=20A" data-room="primary-bath" data-room-link="primary-bath" aria-label="View primary bathroom">
+              <circle class="hotspot-hit" cx="1221" cy="351" r="34"/><circle class="hotspot-ring" cx="1221" cy="351" r="17"/><circle class="hotspot-core" cx="1221" cy="351" r="5"/>
+              <g class="hotspot-label" transform="translate(1045 306)"><rect width="151" height="27" rx="6"/><text x="12" y="18">PRIMARY BATH</text></g>
+            </a>
+            <a class="room-hotspot" href="room.html?room=terrace&amp;unit=20A" data-room="terrace" aria-label="View private terrace">
+              <circle class="hotspot-hit" cx="373" cy="586" r="34"/><circle class="hotspot-ring" cx="373" cy="586" r="17"/><circle class="hotspot-core" cx="373" cy="586" r="5"/>
+              <g class="hotspot-label" transform="translate(397 559)"><rect width="92" height="27" rx="6"/><text x="12" y="18">TERRACE</text></g>
+            </a>
+          </svg>
+        </div>
+
+        <div class="plan-controls" aria-label="Plan views">
+          <button type="button" class="view-button is-active" data-plan-view="floor"><span>⌗</span> Floor plan</button>
+          <button type="button" class="view-button" data-plan-view="room"><span>◫</span> Room view</button>
+          <button type="button" class="view-button" data-plan-view="map"><span>⌖</span> Map</button>
+        </div>
+      </section>
+
+      <aside class="property-rail" aria-label="Selected apartment details">
+        <section class="rail-card property-card" id="property-card">
+          <div class="property-price">PRICE ON REQUEST</div>
+          <h1 id="property-name">Residence 20A</h1>
+          <p class="property-address">Moon Valley Residences, Nairobi, Kenya</p>
+          <div class="property-metrics">
+            <div><strong id="bed-count">2</strong><span>Beds</span></div>
+            <div><strong id="bath-count">2</strong><span>Baths</span></div>
+            <div><strong id="area-count">135</strong><span>m²</span></div>
+            <div><strong id="unit-class">A</strong><span>Plan</span></div>
+          </div>
+          <div class="property-tags"><span>⌂ &nbsp; High-rise residence</span><span>⌖ &nbsp; Nairobi</span><span>▣ &nbsp; Floor <b id="floor-count">20</b></span></div>
+        </section>
+
+        <section class="rail-card enquiry-card">
+          <div class="rail-heading"><span>RESIDENCE ENQUIRY</span><span class="availability-dot"></span></div>
+          <p>Ask for current availability, the floor plan and a private viewing.</p>
+          <a class="primary-action" href="mailto:hello@moonvalley.example?subject=Moon%20Valley%20residence%20enquiry">Request a tour</a>
+          <a class="secondary-action" href="mailto:hello@moonvalley.example">Contact the team</a>
+          <small>Moon Valley Residences · Nairobi</small>
+        </section>
+
+        <section class="rail-card similar-card" id="similar-residences">
+          <div class="rail-heading"><span>OTHER RESIDENCES</span><a href="index.html">VIEW TOWER</a></div>
+          <a class="similar-unit" href="apartment.html?unit=20A"><span class="similar-thumb thumb-a"><i> A </i></span><span><strong>Residence A</strong><small>2 bedrooms · 135 m²</small></span><b>↗</b></a>
+          <a class="similar-unit" href="apartment.html?unit=20B"><span class="similar-thumb thumb-b"><i> B </i></span><span><strong>Residence B</strong><small>3 bedrooms · 168 m²</small></span><b>↗</b></a>
+          <a class="similar-unit" href="apartment.html?unit=C1"><span class="similar-thumb thumb-p"><i> P </i></span><span><strong>Penthouse</strong><small>4 bedrooms · 315 m²</small></span><b>↗</b></a>
+        </section>
+      </aside>
+    </main>
+  </body>
+</html>

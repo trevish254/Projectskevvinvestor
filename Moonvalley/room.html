@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#121927" />
+    <title>Moon Valley — Room view</title>
+    <link rel="stylesheet" href="room.css" />
+    <script defer src="room.js"></script>
+  </head>
+  <body>
+    <main class="room-viewer">
+      <div class="render-stage">
+        <img class="room-render" src="apartment.png" alt="Interior cutaway render of the selected Moon Valley room" />
+        <div class="render-shade" aria-hidden="true"></div>
+      </div>
+
+      <header class="room-topbar">
+        <a class="back-floorplan" href="apartment.html?unit=20A"><span aria-hidden="true">←</span> BACK TO FLOOR PLAN</a>
+        <a class="room-brand" href="index.html">MOON VALLEY <span>/ NAIROBI</span></a>
+      </header>
+
+      <section class="room-caption" aria-live="polite">
+        <p class="room-overline">FLOOR <b id="room-floor">20</b><span>·</span><span id="room-residence">RESIDENCE A</span></p>
+        <h1 id="room-title">Primary Bath</h1>
+        <p id="room-description">Stone, warm oak, and a full-height glazed shower.</p>
+      </section>
+
+      <nav class="room-nav" aria-label="Residence room views">
+        <a href="room.html?room=living&amp;unit=20A" data-room-link="living">LIVING &amp; KITCHEN</a>
+        <a href="room.html?room=primary-bedroom&amp;unit=20A" data-room-link="primary-bedroom">PRIMARY BEDROOM</a>
+        <a href="room.html?room=second-bedroom&amp;unit=20A" data-room-link="second-bedroom">SECOND BEDROOM</a>
+        <a href="room.html?room=primary-bath&amp;unit=20A" data-room-link="primary-bath">PRIMARY BATH</a>
+        <a href="room.html?room=terrace&amp;unit=20A" data-room-link="terrace">TERRACE</a>
+      </nav>
+    </main>
+  </body>
+</html>
