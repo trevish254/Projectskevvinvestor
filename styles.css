@@ -769,7 +769,15 @@ body.detail-open .detail-view { position: fixed; inset: 0; z-index: 5; display: 
 .designer-about { display: grid; grid-template-columns: minmax(190px, .78fr) minmax(0, 1.22fr); gap: clamp(42px, 8vw, 96px); margin-top: clamp(68px, 7vw, 86px); }
 .designer-about-label { margin: 0 0 16px; font-size: 9px; letter-spacing: .04em; }
 .designer-about-side h2 { margin: 0; font-size: clamp(23px, 2.3vw, 29px); font-weight: 400; letter-spacing: -.05em; line-height: 1.12; }
-.designer-avatar { display: block; width: 68px; height: 68px; margin-top: clamp(56px, 6.5vw, 78px); border-radius: 12px; object-fit: cover; object-position: 50% 30%; }
+.designer-founder-switch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-width: 280px; margin-top: clamp(42px, 5vw, 62px); }
+.designer-founder-option { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; gap: 5px; padding: 7px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.designer-founder-option:hover, .designer-founder-option.is-active { border-color: #c7cbd0; background: rgb(255 255 255 / 55%); }
+.designer-founder-face { display: block; width: 58px; height: 58px; border-radius: 10px; background-image: url("ASSETS/about/WhatsApp%20Image%202026-11-28%20at%2018.50.22.jpeg"); background-repeat: no-repeat; background-size: 280% auto; }
+.designer-founder-face--trevor { background-position: left 18%; }
+.designer-founder-face--kelvin { background-position: right 18%; }
+.designer-founder-name { font-size: 10px; font-weight: 600; line-height: 1.25; }
+.designer-founder-role { color: #5b6066; font-size: 8px; line-height: 1.3; }
+.designer-founder-option:focus-visible { outline: 2px solid #70757c; outline-offset: 2px; }
 .designer-about-copy h3 { max-width: 550px; margin: 0 0 15px; font-size: clamp(16px, 1.55vw, 19px); font-weight: 400; letter-spacing: -.025em; line-height: 1.28; }
 .designer-about-copy p { max-width: 570px; margin: 0 0 13px; color: #42454a; font-size: 10px; line-height: 1.55; }
 .designer-more { display: inline-flex; min-height: 30px; align-items: center; margin-top: 5px; padding: 0 13px; border-radius: 4px; background: #17191c; color: #fff; font-size: 8px; text-decoration: none; }
@@ -795,7 +803,8 @@ body.detail-open .detail-view { position: fixed; inset: 0; z-index: 5; display: 
   .designer-gallery[data-layout="ring"] .designer-gallery-item:nth-child(6) { top: 19%; left: 2%; }
   .designer-about { grid-template-columns: 1fr; gap: 34px; margin-top: 54px; }
   .designer-about-side h2 { font-size: 26px; }
-  .designer-avatar { width: 60px; height: 60px; margin-top: 26px; }
+  .designer-founder-switch { max-width: 300px; margin-top: 26px; }
+  .designer-founder-face { width: 56px; height: 56px; }
   .designer-about-copy h3 { font-size: 18px; }
   .designer-about-copy p { font-size: 11px; }
 }
