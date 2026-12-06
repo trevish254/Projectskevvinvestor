@@ -131,21 +131,21 @@ const projects = [
   {
     id: 'moon-valley',
     title: 'Moon Valley',
-    mediaAlt: 'Isometric 3D visualization of a furnished Moon Valley residence in Nairobi',
-    metadata: [['Project', 'Property visualization'], ['Location', 'Nairobi, Kenya'], ['Experience', 'Interactive residence selector']],
+    mediaAlt: 'Unreal Engine walkthrough of a Moon Valley real estate development, showing the grounds, amenities, and apartment exploration interface',
+    metadata: [['Title', 'Unreal Render'], ['Project', 'Real estate visualization'], ['Format', '3D property walkthrough'], ['Platform', 'Unreal Engine'], ['Runtime', '1:37']],
     paragraphs: [
-      'A digital property experience for Moon Valley Residences, designed to help prospective buyers explore the development and its apartments.',
-      'The experience moves from a building overview into apartment plans and room details, making the property easier to understand before a visit.'
+      'Moon Valley brings a planned real estate development to life in an interactive, game-like Unreal Engine walkthrough. Prospective buyers can experience the property before construction begins, helping them understand the place beyond a plan or rendering.',
+      'Visitors can move through the development, explore its surroundings and amenities, and inspect apartment options. The walkthrough makes the scale, layout, and shared spaces easier to picture before an in-person visit.'
     ],
     capabilities: [
-      ['01 / Explore', 'Choose a residence', [
-        'The tower view introduces the building and lets visitors explore available apartments through a clear, interactive overview.'
+      ['01 / Enter', 'Experience the future property', [
+        'A real-time 3D environment lets visitors move through the planned development and get a sense of its scale before it is built.'
       ]],
-      ['02 / Understand', 'See the apartment layout', [
-        'Each apartment page presents the plan, key property details, and an isometric furnished view to make the layout easier to picture.'
+      ['02 / Explore', 'Move through amenities and surroundings', [
+        'The walkthrough connects the building to its grounds and shared spaces, giving buyers context for how the whole development fits together.'
       ]],
-      ['03 / Look closer', 'Move between rooms', [
-        'Room markers open focused views of the selected space, helping visitors inspect the residence one room at a time.'
+      ['03 / Choose', 'Inspect apartment options', [
+        'Apartment and room views help prospective buyers compare layouts and imagine living in the property before construction begins.'
       ]]
     ]
   },
