@@ -5,6 +5,8 @@ const detailVisual = document.querySelector('#service-detail-visual');
 const detailMetadata = document.querySelector('#service-detail-metadata');
 const detailDescription = document.querySelector('#service-detail-description');
 const detailCapabilities = document.querySelector('#service-detail-capabilities');
+const detailSectionHeading = document.querySelector('#service-detail-capabilities-heading');
+const detailAboutHeading = document.querySelector('#service-detail-heading');
 const featuredVideo = document.querySelector('#featured-project-video');
 const featuredVideoAudio = document.querySelector('#featured-video-audio');
 const featuredAudioTrack = document.querySelector('#featured-project-audio');
@@ -125,6 +127,71 @@ const services = [
     ]
   }
 ];
+const projects = [
+  {
+    id: 'moon-valley',
+    title: 'Moon Valley',
+    mediaAlt: 'Isometric 3D visualization of a furnished Moon Valley residence in Nairobi',
+    metadata: [['Project', 'Property visualization'], ['Location', 'Nairobi, Kenya'], ['Experience', 'Interactive residence selector']],
+    paragraphs: [
+      'A digital property experience for Moon Valley Residences, designed to help prospective buyers explore the development and its apartments.',
+      'The experience moves from a building overview into apartment plans and room details, making the property easier to understand before a visit.'
+    ],
+    capabilities: [
+      ['01 / Explore', 'Choose a residence', [
+        'The tower view introduces the building and lets visitors explore available apartments through a clear, interactive overview.'
+      ]],
+      ['02 / Understand', 'See the apartment layout', [
+        'Each apartment page presents the plan, key property details, and an isometric furnished view to make the layout easier to picture.'
+      ]],
+      ['03 / Look closer', 'Move between rooms', [
+        'Room markers open focused views of the selected space, helping visitors inspect the residence one room at a time.'
+      ]]
+    ]
+  },
+  {
+    id: 'in-common-with',
+    title: 'In Common With',
+    mediaAlt: 'Geometric blue crystal pendant light for In Common With',
+    metadata: [['Project', 'Lighting e-commerce experience'], ['Brand', 'In Common With · Brooklyn'], ['Focus', 'Product discovery and catalog']],
+    paragraphs: [
+      'A digital storefront concept for In Common With, built around the character of the lighting collection and the way each fixture changes a room.',
+      'Product imagery presents each design in both unlit and illuminated states, giving visitors a quick sense of its material and atmosphere.'
+    ],
+    capabilities: [
+      ['01 / Discover', 'Browse the lighting collection', [
+        'A considered catalog organizes pendants, sconces, and other fixtures so visitors can move through the range with ease.'
+      ]],
+      ['02 / Compare', 'See each fixture in two states', [
+        'Paired imagery shows the product with its light off and on, bringing its finish and the atmosphere it creates into view.'
+      ]],
+      ['03 / Shop', 'Keep product details close', [
+        'Product information, pricing, and cart actions sit alongside the imagery, connecting discovery to the next step.'
+      ]]
+    ]
+  },
+  {
+    id: 'aurora-assistant',
+    title: 'Aurora Assistant',
+    mediaAlt: 'Aurora AI assistant workspace with project chat and research tools',
+    metadata: [['Project', 'AI assistant workspace'], ['Platform', 'Morphosis AI Studio'], ['Focus', 'Research, writing, and collaboration']],
+    paragraphs: [
+      'An AI workspace for research and creative work, centered on a conversational assistant that helps move from a prompt to a structured response.',
+      'The video shows project chat, shared threads, a research catalogue, and workspace links for email, calendar, and team collaboration.'
+    ],
+    capabilities: [
+      ['01 / Ask', 'Start with a prompt', [
+        'A project thread gives the assistant context for a request, then turns the conversation into a focused response that can be refined.'
+      ]],
+      ['02 / Research', 'Bring useful resources together', [
+        'The workspace places research materials, saved sources, and the conversation in one view, keeping supporting information close to the work.'
+      ]],
+      ['03 / Collaborate', 'Keep the work connected', [
+        'Shared threads and links to team, email, and calendar tools help the assistant fit into a wider project workflow.'
+      ]]
+    ]
+  }
+];
 let lastServiceTrigger = null;
 
 function syncVideoAudioButton(video, button, audioTrack = null) {
@@ -196,7 +263,7 @@ function bindVideoAudio(video, button, audioTrack = null) {
 bindVideoAudio(featuredVideo, featuredVideoAudio, featuredAudioTrack);
 bindVideoAudio(whoMotionVideo, whoMotionAudio);
 
-function setServiceDetail(visible) {
+function setDetailVisible(visible) {
   document.body.classList.toggle('detail-open', visible);
   detailView?.setAttribute('aria-hidden', String(!visible));
   if (visible) detailView?.removeAttribute('hidden');
@@ -206,14 +273,27 @@ function setServiceDetail(visible) {
   }
 }
 
-function renderService(id) {
-  const service = services.find((item) => item.id === id);
-  if (!service || !detailView) return false;
-  detailTitle.textContent = service.title;
-  document.title = `${service.title} | Projectskevv`;
+function renderDetail(id, type) {
+  const collection = type === 'project' ? projects : services;
+  const entry = collection.find((item) => item.id === id);
+  if (!entry || !detailView) return false;
 
-  const card = serviceCards.find((item) => item.dataset.service === id);
-  const media = card?.querySelector('.service-frame img, .service-frame video, .service-frame svg');
+  detailView.classList.toggle('project-detail-view', type === 'project');
+  detailView.setAttribute('aria-label', type === 'project' ? 'Project details' : 'Service details');
+  detailView.dataset.detailType = type;
+  detailTitle.textContent = entry.title;
+  document.title = `${entry.title} | Projectskevv`;
+  detailAboutHeading.textContent = type === 'project' ? 'About this project' : 'About this service';
+  detailSectionHeading.textContent = type === 'project' ? 'Project details' : 'Each part, considered';
+  detailView.querySelector('.collection-back').textContent = type === 'project' ? '← Projects' : '← Services';
+  detailView.querySelector('.collection-back').setAttribute('href', type === 'project' ? '#featured-works' : '#services');
+
+  const card = type === 'project'
+    ? document.querySelector(`[data-project="${id}"]`)
+    : serviceCards.find((item) => item.dataset.service === id);
+  const media = type === 'project'
+    ? card?.querySelector('img, video')
+    : card?.querySelector('.service-frame img, .service-frame video, .service-frame svg');
   detailVisual.replaceChildren();
   if (media) {
     const detailMedia = media.cloneNode(true);
@@ -224,12 +304,12 @@ function renderService(id) {
       detailMedia.muted = true;
       detailMedia.playsInline = true;
     }
-    detailMedia.setAttribute('aria-label', service.mediaAlt);
+    detailMedia.setAttribute('aria-label', entry.mediaAlt);
     detailVisual.append(detailMedia);
   }
 
   detailMetadata.replaceChildren();
-  service.metadata.forEach(([label, value]) => {
+  entry.metadata.forEach(([label, value]) => {
     const row = document.createElement('div');
     const term = document.createElement('dt');
     const description = document.createElement('dd');
@@ -239,13 +319,13 @@ function renderService(id) {
     detailMetadata.append(row);
   });
 
-  detailDescription.replaceChildren(...service.paragraphs.map((copy) => {
+  detailDescription.replaceChildren(...entry.paragraphs.map((copy) => {
     const paragraph = document.createElement('p');
     paragraph.textContent = copy;
     return paragraph;
   }));
 
-  detailCapabilities.replaceChildren(...service.capabilities.map(([label, title, description]) => {
+  detailCapabilities.replaceChildren(...entry.capabilities.map(([label, title, description]) => {
     const row = document.createElement('div');
     const index = document.createElement('span');
     const heading = document.createElement('h3');
@@ -262,78 +342,86 @@ function renderService(id) {
     return row;
   }));
 
-  const index = services.indexOf(service);
-  const previous = services[(index + services.length - 1) % services.length];
-  const next = services[(index + 1) % services.length];
-  const previousLink = detailView.querySelector('[data-service-previous]');
-  const nextLink = detailView.querySelector('[data-service-next]');
+  const index = collection.indexOf(entry);
+  const previous = collection[(index + collection.length - 1) % collection.length];
+  const next = collection[(index + 1) % collection.length];
+  const previousLink = detailView.querySelector('[data-detail-previous]');
+  const nextLink = detailView.querySelector('[data-detail-next]');
+  previousLink.querySelector('span').textContent = `Previous ${type}`;
+  nextLink.querySelector('span').textContent = `Next ${type}`;
   previousLink.querySelector('strong').textContent = previous.title;
   nextLink.querySelector('strong').textContent = next.title;
-  previousLink.dataset.serviceTarget = previous.id;
-  nextLink.dataset.serviceTarget = next.id;
-  setServiceDetail(true);
+  previousLink.dataset.detailTarget = previous.id;
+  nextLink.dataset.detailTarget = next.id;
+  setDetailVisible(true);
   detailView.querySelector('.detail-right')?.scrollTo(0, 0);
   window.scrollTo(0, 0);
   return true;
 }
 
-function openService(id, trigger = null, replace = false) {
-  if (!renderService(id)) return;
+function openDetail(id, type, trigger = null, replace = false) {
+  if (!renderDetail(id, type)) return;
   if (trigger) lastServiceTrigger = trigger;
-  const route = `#/services/${id}`;
-  if (replace) window.history.replaceState({ serviceDetail: id }, '', route);
-  else window.history.pushState({ serviceDetail: id }, '', route);
+  const route = `#/${type === 'project' ? 'projects' : 'services'}/${id}`;
+  const state = { detailType: type, detailId: id };
+  if (replace) window.history.replaceState(state, '', route);
+  else window.history.pushState(state, '', route);
 }
 
-function closeService() {
-  if (window.history.state?.serviceDetail) {
+function closeDetail() {
+  if (window.history.state?.detailType) {
     window.history.back();
     return;
   }
-  window.history.replaceState({}, '', '#services');
+  window.history.replaceState({}, '', detailView?.dataset.detailType === 'project' ? '#featured-works' : '#services');
   document.title = 'Projectskevv - Investor Presentation';
-  setServiceDetail(false);
+  setDetailVisible(false);
 }
 
-function serviceFromHash() {
-  const match = window.location.hash.match(/^#\/services\/([a-z0-9-]+)$/i);
-  return match?.[1] || null;
+function detailRouteFromHash() {
+  const match = window.location.hash.match(/^#\/(services|projects)\/([a-z0-9-]+)$/i);
+  if (!match) return null;
+  return { type: match[1].toLowerCase() === 'projects' ? 'project' : 'service', id: match[2] };
 }
 
 serviceCards.forEach((card) => {
-  card.addEventListener('click', () => openService(card.dataset.service, card));
+  card.addEventListener('click', () => openDetail(card.dataset.service, 'service', card));
   card.addEventListener('keydown', (event) => {
     if (event.key !== 'Enter' && event.key !== ' ') return;
     event.preventDefault();
-    openService(card.dataset.service, card);
+    openDetail(card.dataset.service, 'service', card);
   });
+});
+
+document.querySelectorAll('[data-project]').forEach((card) => {
+  card.addEventListener('click', () => openDetail(card.dataset.project, 'project', card));
 });
 
 document.querySelectorAll('.collection-back, .detail-brand').forEach((link) => {
   link.addEventListener('click', (event) => {
     event.preventDefault();
-    closeService();
+    closeDetail();
   });
 });
 
 detailView?.addEventListener('click', (event) => {
-  const link = event.target.closest('[data-service-previous], [data-service-next]');
+  const link = event.target.closest('[data-detail-previous], [data-detail-next]');
   if (!link) return;
   event.preventDefault();
-  openService(link.dataset.serviceTarget, null, true);
+  openDetail(link.dataset.detailTarget, detailView.dataset.detailType, null, true);
 });
 
 window.addEventListener('popstate', () => {
-  const route = serviceFromHash();
-  if (route) renderService(route);
+  const route = detailRouteFromHash();
+  if (route) renderDetail(route.id, route.type);
   else {
     document.title = 'Projectskevv - Investor Presentation';
-    setServiceDetail(false);
+    setDetailVisible(false);
   }
 });
 
-const initialService = serviceFromHash();
-if (initialService) renderService(initialService);
+const initialDetail = detailRouteFromHash();
+if (initialDetail) renderDetail(initialDetail.id, initialDetail.type);
 
 fullscreenButton?.addEventListener('click', async () => {
   try {
@@ -384,8 +472,49 @@ const artworkDialog = document.querySelector('.artwork-dialog');
 const dialogImage = artworkDialog?.querySelector('img');
 const dialogCaption = artworkDialog?.querySelector('p');
 
-document.querySelectorAll('.archive-item').forEach((item) => {
+const archiveDisciplines = [
+  'Botanical photography',
+  'Editorial data visualization',
+  'Natural history illustration',
+  'High-speed product photography',
+  'Scientific illustration',
+  'Book and editorial illustration',
+  'Historical visual research',
+  'Natural history print design',
+  'Scientific diagram design',
+  'Organic typography',
+  'Geometric illustration',
+  'Illustrated cartography',
+  'Botanical book illustration',
+  'Color theory visualization'
+];
+const featuredArchiveDetails = [
+  ['Real estate · Nairobi, Kenya', '3D visualization · apartment selector', 'Interactive property showcase'],
+  ['Lighting · Brooklyn, New York', 'E-commerce · product catalog', 'Product lighting showcase'],
+  ['AI assistant · Morphosis AI Studio', 'Research · writing · team workspace', 'Conversational project tools']
+];
+
+document.querySelectorAll('.archive-item').forEach((item, index) => {
+  const metadata = document.createElement('small');
+  metadata.className = 'archive-item-meta';
+
+  const details = featuredArchiveDetails[index] || [
+    'Projectskevv Creatives · 2026',
+    archiveDisciplines[index] || 'Visual direction',
+    'Art direction · visual storytelling',
+    '16:9 digital project'
+  ];
+
+  details.forEach((line) => {
+    const row = document.createElement('span');
+    row.textContent = line;
+    metadata.append(row);
+  });
+
+  item.append(metadata);
+
   item.addEventListener('click', () => {
+    if (item.dataset.project) return;
     const image = item.querySelector('img');
     if (!artworkDialog || !dialogImage || !image) return;
 
@@ -394,6 +523,16 @@ document.querySelectorAll('.archive-item').forEach((item) => {
     if (dialogCaption) dialogCaption.textContent = item.dataset.title || image.alt;
     artworkDialog.showModal();
   });
+});
+
+const archiveThumbnails = [...document.querySelectorAll('.archive-thumbnail')];
+archiveThumbnails.forEach((video) => {
+  video.muted = true;
+  video.defaultMuted = true;
+  video.autoplay = true;
+  video.loop = true;
+  video.playsInline = true;
+  video.play().catch(() => {});
 });
 
 artworkDialog?.querySelector('.dialog-close')?.addEventListener('click', () => artworkDialog.close());

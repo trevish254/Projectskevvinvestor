@@ -226,17 +226,23 @@
         </article>
 
         <div class="archive-grid" aria-label="More collection works">
-          <button class="archive-item" type="button" data-title="Urformen der Kunst">
-            <img src="https://pdr-assets.b-cdn.net/collections/karl-blossfeldt-s-urformen-der-kunst-1928/46938031795_02986af8a6_c.jpg?height=1200&amp;width=600" alt="Black and white botanical photograph by Karl Blossfeldt" loading="lazy" />
-            <span>Urformen der Kunst</span>
+          <button class="archive-item" type="button" data-title="Moon Valley" data-project="moon-valley">
+            <video class="archive-thumbnail" autoplay muted loop playsinline preload="auto" poster="ASSETS/Projects/moon-valley-poster.jpg" aria-label="Moon Valley property website and interactive apartment views">
+              <source src="ASSETS/Projects/moon-valley-thumbnail.mp4" type="video/mp4" />
+            </video>
+            <span>Moon Valley</span>
           </button>
-          <button class="archive-item" type="button" data-title="African-American Life">
-            <img src="https://framerusercontent.com/images/UT6O1TxBNc5AnKelQ2T8A3SCg.jpg?height=923&amp;width=720" alt="A hand-drawn chart from W. E. B. Du Bois’s 1900 exhibition" loading="lazy" />
-            <span>African-American Life</span>
+          <button class="archive-item" type="button" data-title="In Common With" data-project="in-common-with">
+            <video class="archive-thumbnail" autoplay muted loop playsinline preload="auto" poster="ASSETS/Projects/in-common-with-poster.jpg" aria-label="In Common With lighting catalog and product images in illuminated and unlit states">
+              <source src="ASSETS/Projects/in-common-with-thumbnail.mp4" type="video/mp4" />
+            </video>
+            <span>In Common With</span>
           </button>
-          <button class="archive-item" type="button" data-title="Groups of Plants and Animals">
-            <img src="https://www.uv.es/recursos/fatwirepub/ccurl/481/477/850_1.JPG" alt="An illustrated plate of plants and animals" loading="lazy" />
-            <span>Groups of Plants and Animals</span>
+          <button class="archive-item" type="button" data-title="Aurora Assistant" data-project="aurora-assistant">
+            <video class="archive-thumbnail" autoplay muted loop playsinline preload="auto" poster="ASSETS/Projects/aurora-assistant-poster.jpg" aria-label="Aurora AI assistant workspace with project chat and research tools">
+              <source src="ASSETS/Projects/aurora-assistant-thumbnail.mp4" type="video/mp4" />
+            </video>
+            <span>Aurora Assistant</span>
           </button>
           <button class="archive-item" type="button" data-title="The Splash of a Drop">
             <img src="https://images.squarespace-cdn.com/content/v1/5a8858ca8dd041559702d507/1726401715828-H39THV9X82HSNP7668TL/splashofdrop_vis_Page_05.jpg" alt="Six high-speed photographs showing the changing shape of a water drop" loading="lazy" />
@@ -302,8 +308,8 @@
         </header>
         <div class="detail-hero" id="service-detail-visual"></div>
         <nav class="detail-pager" aria-label="Other services">
-          <a href="#" data-service-previous><span>Previous service</span><strong></strong></a>
-          <a href="#" data-service-next><span>Next service</span><strong></strong></a>
+          <a href="#" data-detail-previous><span>Previous service</span><strong></strong></a>
+          <a href="#" data-detail-next><span>Next service</span><strong></strong></a>
         </nav>
       </div>
       <div class="detail-right">
@@ -315,7 +321,7 @@
             <div id="service-detail-description"></div>
           </section>
           <section class="detail-gallery service-detail-capabilities" aria-label="Service capabilities">
-            <h2>Each part, considered</h2>
+            <h2 id="service-detail-capabilities-heading">Each part, considered</h2>
             <div class="service-capability-list" id="service-detail-capabilities"></div>
           </section>
           <footer class="detail-contact service-detail-contact">
