@@ -129,6 +129,27 @@ const services = [
 ];
 const projects = [
   {
+    id: 'unreal-render',
+    title: 'Unreal Render',
+    mediaAlt: 'Unreal Engine interactive real estate visualization showing a rendered development, amenities, and unit search interface',
+    metadata: [['Title', 'Unreal Render'], ['Project', 'Real estate visualization'], ['Format', '3D property walkthrough'], ['Platform', 'Unreal Engine'], ['Runtime', '1:37']],
+    paragraphs: [
+      'An Unreal Engine walkthrough turns a planned development into a navigable 3D place before construction begins. Instead of relying on plans alone, prospective buyers can see how the buildings, outdoor spaces, and amenities fit together.',
+      'The on-screen interface offers ways to explore the property, including its gallery, surroundings, amenities, and unit search. This helps people get oriented, compare areas, and picture the experience of being there while the project is still in development.'
+    ],
+    capabilities: [
+      ['01 / Enter', 'See the whole development', [
+        'A rendered overview introduces the scale and setting of the project, giving buyers context that is difficult to get from a floor plan or static image.'
+      ]],
+      ['02 / Explore', 'Move through spaces and amenities', [
+        'Navigation and amenity views let visitors inspect the shared areas, outdoor routes, and surrounding environment from different perspectives.'
+      ]],
+      ['03 / Decide', 'Find and compare units', [
+        'A unit search gives people a way to focus on individual property options. Together, the walkthrough and unit information can make early conversations clearer before anything is built.'
+      ]]
+    ]
+  },
+  {
     id: 'moon-valley',
     title: 'Moon Valley',
     mediaAlt: 'Isometric 3D visualization of a furnished Moon Valley residence in Nairobi',
@@ -468,8 +489,16 @@ serviceCards.forEach((card) => {
   });
 });
 
-document.querySelectorAll('[data-project]').forEach((card) => {
-  card.addEventListener('click', () => openDetail(card.dataset.project, 'project', card));
+document.querySelectorAll('[data-project]:not(.archive-feature)').forEach((card) => {
+  card.addEventListener('click', (event) => {
+    if (event.target.closest('.video-audio-toggle')) return;
+    openDetail(card.dataset.project, 'project', card);
+  });
+});
+
+document.querySelector('.archive-feature-link')?.addEventListener('click', (event) => {
+  event.preventDefault();
+  openDetail('unreal-render', 'project', event.currentTarget);
 });
 
 document.querySelectorAll('.collection-back, .detail-brand').forEach((link) => {
