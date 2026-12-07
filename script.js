@@ -224,6 +224,8 @@ const projects = [
     id: 'service-portal',
     title: 'Projectskevv Service Portal',
     mediaAlt: 'Walkthrough video for the Projectskevv Service Portal',
+    website: 'https://projectskevvservice.vercel.app',
+    websiteLabel: 'Visit Projectskevv Service Portal',
     metadata: [['Project', 'Client and team workspace'], ['Format', 'Collaboration platform'], ['Focus', 'Shared project communication and coordination']],
     paragraphs: [
       'The Projectskevv Service Portal is a shared working space for clients and the Projectskevv team. Alongside introducing the studio’s services, it gives both sides a place to stay connected as a project moves forward.',
