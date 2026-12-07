@@ -19,7 +19,7 @@ const services = [
   {
     id: 'ai-commercial',
     title: 'AI commercial production',
-    mediaAlt: 'Warm, directional portrait used as a visual study for an AI-led commercial',
+    mediaAlt: 'Woman working in Blender during an AI commercial production workflow',
     metadata: [['Production', 'Directed and hybrid AI'], ['Scope', 'Multi-location commercials'], ['Finish', 'Compositing, AI post, 8K-to-4K']],
     paragraphs: [
       'We build commercials around a clear visual idea, then direct each frame to carry it through.',
@@ -75,7 +75,7 @@ const services = [
   {
     id: 'brand-digital',
     title: 'Brand & digital',
-    mediaAlt: 'Colorful moving image representing brand and digital systems',
+    mediaAlt: 'Brand and digital product interface for a synthetic materials collection',
     metadata: [['Focus', 'Brand identity and campaign creative'], ['Sectors', 'Real estate, hospitality, retail'], ['Touchpoints', 'Digital products and point-of-sale']],
     paragraphs: [
       'We make brand identity and campaign work that moves with intention across every surface.',
