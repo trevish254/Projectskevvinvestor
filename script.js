@@ -317,6 +317,111 @@ const projects = [
       ['02 / Demonstrate', 'Move from exterior to engine', ['A clear order—three-quarter hero, front and side details, then engine bay—helps viewers understand what each shot is showing.']],
       ['03 / Control', 'Manage a bright, busy lot', ['Hard sunlight, reflections in the paint, nearby vehicles, signage, and possible wind or traffic noise are the main on-location considerations.']]
     ]
+  },
+  {
+    id: 'skincare-beauty-film',
+    title: 'Skincare Beauty Film',
+    mediaAlt: 'Close-up skincare and makeup application followed by a composed beauty portrait',
+    metadata: [['Project', 'Beauty and skincare film'], ['Format', 'Close-up portrait video'], ['Cut', '7.04 seconds · portrait']],
+    paragraphs: [
+      'A compact beauty sequence that moves from skin and eye detail into a composed portrait. The hand-to-face gesture and makeup application give the viewer a close, personal point of entry.',
+      'The direction is built around texture and expression. Macro framing makes focus, soft light, and natural skin detail especially important, while the final portrait gives the edit a clean finish.'
+    ],
+    capabilities: [
+      ['01 / Detail', 'Bring the viewer close', ['Tight shots draw attention to the skin, eye, and application gesture, so the image needs to feel intimate without losing clarity.']],
+      ['02 / Light', 'Keep skin tones natural', ['Soft, even light helps preserve complexion and makeup detail across close framing, where small exposure changes are easy to see.']],
+      ['03 / Finish', 'Land on a clear portrait', ['The final composed look gives the short edit a human endpoint after the application details.']]
+    ]
+  },
+  {
+    id: 'modern-menswear-editorial',
+    title: 'Modern Menswear Editorial',
+    mediaAlt: 'Model walking and adjusting a tailored black suit outside a modern building',
+    metadata: [['Project', 'Menswear fashion editorial'], ['Setting', 'Modern stone-and-glass exterior'], ['Cut', '8.66 seconds · portrait']],
+    paragraphs: [
+      'A short menswear feature follows a model in a tailored black suit through a walk and a few restrained styling gestures. The pale architectural backdrop keeps the silhouette and fit at the center of the frame.',
+      'The shoot balances a polished fashion image with natural movement. Consistent framing and attention to changing daylight help the dark fabric retain shape and detail against the bright exterior.'
+    ],
+    capabilities: [
+      ['01 / Silhouette', 'Read the full look first', ['Full-length movement establishes the suit before the edit moves closer to the model and its styling.']],
+      ['02 / Movement', 'Keep the gestures considered', ['A walk and small adjustments create motion while keeping the tailoring readable from shot to shot.']],
+      ['03 / Exposure', 'Hold detail in dark fabric', ['Bright stone, reflective windows, and a black suit create a wide contrast range that needs careful exposure.']]
+    ]
+  },
+  {
+    id: 'residences-at-dusk',
+    title: 'The Residences at Dusk',
+    mediaAlt: 'Evening residential property film featuring a lit entrance, rooftop pool, and city skyline',
+    metadata: [['Project', 'Residential property campaign'], ['Format', 'Architectural visualization film'], ['Cut', '15.63 seconds · landscape']],
+    paragraphs: [
+      'An evening property film introduces a residential development through its warmly lit entrance, then opens onto a rooftop pool and the surrounding skyline. The on-screen title frames the sequence as a showcase for the residences.',
+      'The visual direction uses twilight color and practical lighting to make the property feel inviting. The challenge is preserving detail across bright windows, illuminated interiors, reflective water, and a darker city view.'
+    ],
+    capabilities: [
+      ['01 / Establish', 'Make the arrival feel clear', ['The lit entrance gives the viewer a first sense of scale, material, and welcome before the wider amenity views.']],
+      ['02 / Reveal', 'Open onto the rooftop', ['The move to the pool and skyline broadens the story from the building itself to the lifestyle around it.']],
+      ['03 / Balance', 'Hold the dusk contrast', ['Warm architectural lights, reflective water, and a deepening sky need balanced exposure and color so no one element overwhelms the others.']]
+    ]
+  },
+  {
+    id: 'textured-outerwear-editorial',
+    title: 'Textured Outerwear Editorial',
+    mediaAlt: 'Studio fashion edit featuring black tailoring and a plum textured coat',
+    metadata: [['Project', 'Studio fashion editorial'], ['Focus', 'Tailoring, texture, and silhouette'], ['Cut', '7.08 seconds · portrait']],
+    paragraphs: [
+      'A studio fashion edit contrasts a sharp black tailored look with a voluminous plum coat. Individual poses lead into a group composition, making the garments’ different shapes and surface textures the main story.',
+      'A bright, uncluttered set keeps attention on styling. The direction relies on controlled posing and soft shadows so the dark tailoring stays defined and the coat’s pile remains visible.'
+    ],
+    capabilities: [
+      ['01 / Contrast', 'Give each look its own shape', ['The fitted suit and oversized coat create a strong visual contrast that reads quickly in a short edit.']],
+      ['02 / Texture', 'Keep the fabric tactile', ['Soft, directional studio light helps the dark and plush materials hold depth instead of flattening into a single tone.']],
+      ['03 / Compose', 'Move from solo to group', ['A final ensemble view connects the separate looks and gives the editorial a deliberate closing frame.']]
+    ]
+  },
+  {
+    id: 'eveningwear-collection',
+    title: 'Eveningwear Collection',
+    mediaAlt: 'Studio eveningwear collection shown in ivory, pale blue, and deep red gowns',
+    metadata: [['Project', 'Eveningwear collection film'], ['Setting', 'Neutral studio'], ['Cut', '7.04 seconds · portrait']],
+    paragraphs: [
+      'A studio collection film moves across distinct evening looks: an ivory gown with long gloves, a pale blue dress, and a deep red silhouette. The neutral background gives each color and shape room to register.',
+      'The editorial challenge is making the cuts feel like one collection while giving each garment its own moment. Clean transitions, restrained movement, and consistent light keep attention on the clothes.'
+    ],
+    capabilities: [
+      ['01 / Introduce', 'Give each garment a moment', ['The changing looks let the edit present range without losing the collection’s composed studio character.']],
+      ['02 / Color', 'Separate each palette clearly', ['Ivory, blue, and red need neutral, consistent lighting so fabric color remains distinct across the sequence.']],
+      ['03 / Pace', 'Make a short edit feel complete', ['Measured transitions allow the viewer to read each silhouette before the next look appears.']]
+    ]
+  },
+  {
+    id: 'fine-jewelry-campaign',
+    title: 'Fine Jewelry Campaign',
+    mediaAlt: 'Warm beauty portrait with close views of earrings and layered necklaces',
+    metadata: [['Project', 'Beauty and jewelry campaign'], ['Format', 'Portrait product film'], ['Cut', '7.04 seconds · portrait']],
+    paragraphs: [
+      'A beauty-led jewelry feature moves between close views of an earring and a warm portrait with layered necklaces. The model’s face and the jewelry share the frame, connecting product detail with the way the pieces are worn.',
+      'Small reflective surfaces make light and focus the central production challenge. The camera needs to reveal the jewelry clearly while keeping skin tone, makeup, and expression natural.'
+    ],
+    capabilities: [
+      ['01 / Product', 'Make the jewelry easy to see', ['Close framing gives the earring and necklaces enough presence to read as the subject, not just styling.']],
+      ['02 / Reflection', 'Shape light on metal and skin', ['Careful light placement keeps reflections controlled while maintaining dimensional skin and a warm beauty tone.']],
+      ['03 / Portrait', 'Connect detail to the wearer', ['The final portrait brings the product back into context and gives the edit a clear emotional finish.']]
+    ]
+  },
+  {
+    id: 'resortwear-lookbook',
+    title: 'Resortwear Lookbook',
+    mediaAlt: 'Outdoor resortwear feature with an ivory outfit, wide-brim hat, handbag, and styling details',
+    metadata: [['Project', 'Resortwear fashion lookbook'], ['Setting', 'Garden and outdoor terrace'], ['Cut', '5.08 seconds · portrait']],
+    paragraphs: [
+      'An outdoor lookbook presents an ivory resortwear outfit with a wide-brim hat, handbag, and black heels. The edit moves between a full look, accessories, and a relaxed portrait in a garden and terrace setting.',
+      'The natural surroundings add atmosphere, while the styling remains the focus. Changing daylight, greenery, and reflective surfaces make consistent exposure and clear accessory detail important.'
+    ],
+    capabilities: [
+      ['01 / Style', 'Build a complete resort look', ['The hat, bag, shoes, and outfit are treated together so the viewer can read the full styling.']],
+      ['02 / Location', 'Use the outdoors as context', ['Garden and terrace views suggest a relaxed destination while leaving the clothing as the main subject.']],
+      ['03 / Coverage', 'Balance the full look and detail', ['A brief sequence needs to establish the silhouette, then make room for the accessories and portrait.']]
+    ]
   }
 ];
 let lastServiceTrigger = null;
@@ -636,7 +741,14 @@ const featuredArchiveDetails = [
   ['Menswear · office editorial', 'Suit and accessory details', 'Portrait video · 11 sec'],
   ['Formalwear · editorial teaser', 'Blush gown and portrait', 'Portrait video · 3 sec'],
   ['Streetwear · outdoor lookbook', 'Blue and denim styling', 'Portrait video · 15 sec'],
-  ['Automotive · Foton pickup', 'Exterior and engine walkaround', 'Portrait video · 35 sec']
+  ['Automotive · Foton pickup', 'Exterior and engine walkaround', 'Portrait video · 35 sec'],
+  ['Beauty · skincare and makeup', 'Application details and portrait', 'Portrait video · 7 sec'],
+  ['Menswear · tailored black suit', 'Exterior walk and styling', 'Portrait video · 9 sec'],
+  ['Real estate · The Residences', 'Entrance, rooftop pool, and skyline', 'Landscape video · 16 sec'],
+  ['Fashion · studio outerwear', 'Tailoring and textured coat', 'Portrait video · 7 sec'],
+  ['Fashion · eveningwear collection', 'Ivory, pale blue, and red gowns', 'Portrait video · 7 sec'],
+  ['Beauty · fine jewelry', 'Earring detail and layered necklaces', 'Portrait video · 7 sec'],
+  ['Fashion · resortwear lookbook', 'Ivory outfit and accessories', 'Portrait video · 5 sec']
 ];
 
 document.querySelectorAll('.archive-item').forEach((item, index) => {
