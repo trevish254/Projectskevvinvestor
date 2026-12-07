@@ -2,7 +2,7 @@ import express from 'express';
 import nodemailer from 'nodemailer';
 
 const app = express();
-const recipient = 'projects@gmail.com';
+const recipient = 'projectskevv@gmail.com';
 const allowedSubjects = new Set(['Project inquiry', 'Partnership', 'Press and media', 'Other']);
 
 app.disable('x-powered-by');
