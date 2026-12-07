@@ -485,6 +485,7 @@ body.detail-open .detail-view { position: fixed; inset: 0; z-index: 5; display: 
 .revenue-pillar-image { display: block; width: 100%; aspect-ratio: 16 / 9; margin: 0 0 10px; border: 1px solid #d3dce7; border-radius: 3px; object-fit: cover; }
 .revenue-cell-illustrations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin-top: 10px; }
 .revenue-cell-illustrations img { display: block; width: 100%; height: 62px; padding: 4px; border: 1px solid #d3dce7; border-radius: 3px; background: #f3f6fa; object-fit: contain; }
+.revenue-cell-illustrations img:only-child { grid-column: 1 / -1; height: 96px; padding: 0; object-fit: cover; }
 .revenue-table-wrap:focus-visible { outline: 2px solid #546e8d; outline-offset: 3px; }
 .competitive-section { padding: clamp(78px, 11vh, 120px) clamp(28px, 5.5vw, 76px) 32px; background: #f6f5f1; color: #292c2c; }
 .competitive-heading { display: grid; grid-template-columns: minmax(135px, .68fr) minmax(0, 2.32fr); gap: clamp(20px, 3vw, 44px); padding-bottom: clamp(50px, 8vh, 88px); }
@@ -556,6 +557,7 @@ body.detail-open .detail-view { position: fixed; inset: 0; z-index: 5; display: 
   .revenue-table tbody tr:nth-child(even) td { background: transparent; }
   .revenue-cell-illustrations { gap: 4px; margin-top: 8px; }
   .revenue-cell-illustrations img { height: 46px; padding: 3px; }
+  .revenue-cell-illustrations img:only-child { height: 72px; padding: 0; }
   .revenue-table tbody td::before { display: block; margin-bottom: 5px; color: #566477; content: attr(data-label); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 8px; font-weight: 700; }
   .advantage-section { padding: 58px 20px 42px; }
   .advantage-intro { grid-template-columns: 1fr; gap: 16px; margin-bottom: 24px; }
