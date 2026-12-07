@@ -10,6 +10,8 @@ const detailAboutHeading = document.querySelector('#service-detail-heading');
 const featuredVideo = document.querySelector('#featured-project-video');
 const featuredVideoAudio = document.querySelector('#featured-video-audio');
 const featuredAudioTrack = document.querySelector('#featured-project-audio');
+const servicePortalVideo = document.querySelector('#service-portal-video');
+const servicePortalAudio = document.querySelector('#service-portal-audio');
 const whoMotionVideo = document.querySelector('#who-motion-video');
 const whoMotionAudio = document.querySelector('#who-motion-audio');
 const serviceCards = [...document.querySelectorAll('[data-service]')];
@@ -219,6 +221,27 @@ const projects = [
     ]
   },
   {
+    id: 'service-portal',
+    title: 'Projectskevv Service Portal',
+    mediaAlt: 'Walkthrough video for the Projectskevv Service Portal',
+    metadata: [['Project', 'Digital service portal'], ['Format', 'Service experience walkthrough'], ['Focus', 'Clear service discovery']],
+    paragraphs: [
+      'The Projectskevv Service Portal brings the studio’s services into one clear digital experience. It gives prospective clients a focused place to understand what the studio offers and decide what to explore next.',
+      'The walkthrough presents the portal as a connected path from discovering a service to taking action. Clear structure helps people find relevant information without having to piece it together across separate pages.'
+    ],
+    capabilities: [
+      ['01 / Discover', 'Make the services easy to understand', [
+        'A dedicated portal organizes the studio’s service information so visitors can scan the offer and find the part that fits their needs.'
+      ]],
+      ['02 / Navigate', 'Give each service a clear path', [
+        'Consistent sections and direct next steps help people move through the experience without losing context.'
+      ]],
+      ['03 / Connect', 'Make the next step visible', [
+        'A clear route from service information to enquiry helps turn interest into a useful conversation.'
+      ]]
+    ]
+  },
+  {
     id: 'ugc-fashion-lookbook',
     title: 'Interior Fashion Lookbook',
     mediaAlt: 'Two models presenting contrasting fashion looks in an interior walkway',
@@ -364,6 +387,7 @@ function bindVideoAudio(video, button, audioTrack = null) {
 
 bindVideoAudio(featuredVideo, featuredVideoAudio, featuredAudioTrack);
 bindVideoAudio(whoMotionVideo, whoMotionAudio);
+bindVideoAudio(servicePortalVideo, servicePortalAudio);
 
 function setDetailVisible(visible) {
   document.body.classList.toggle('detail-open', visible);
