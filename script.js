@@ -224,20 +224,20 @@ const projects = [
     id: 'service-portal',
     title: 'Projectskevv Service Portal',
     mediaAlt: 'Walkthrough video for the Projectskevv Service Portal',
-    metadata: [['Project', 'Digital service portal'], ['Format', 'Service experience walkthrough'], ['Focus', 'Clear service discovery']],
+    metadata: [['Project', 'Client and team workspace'], ['Format', 'Collaboration platform'], ['Focus', 'Shared project communication and coordination']],
     paragraphs: [
-      'The Projectskevv Service Portal brings the studio’s services into one clear digital experience. It gives prospective clients a focused place to understand what the studio offers and decide what to explore next.',
-      'The walkthrough presents the portal as a connected path from discovering a service to taking action. Clear structure helps people find relevant information without having to piece it together across separate pages.'
+      'The Projectskevv Service Portal is a shared working space for clients and the Projectskevv team. Alongside introducing the studio’s services, it gives both sides a place to stay connected as a project moves forward.',
+      'As a collaboration platform, it brings project communication, shared materials, feedback, and next steps into one coordinated experience, helping everyone understand the work and stay aligned.'
     ],
     capabilities: [
-      ['01 / Discover', 'Make the services easy to understand', [
-        'A dedicated portal organizes the studio’s service information so visitors can scan the offer and find the part that fits their needs.'
+      ['01 / Workspace', 'A shared place to work', [
+        'Clients and the Projectskevv team can use the portal as a common project space, with the service context and project conversation brought together.'
       ]],
-      ['02 / Navigate', 'Give each service a clear path', [
-        'Consistent sections and direct next steps help people move through the experience without losing context.'
+      ['02 / Collaboration', 'Keep communication connected', [
+        'The platform gives both sides a shared context for discussing the work, exchanging materials, and aligning decisions as a project develops.'
       ]],
-      ['03 / Connect', 'Make the next step visible', [
-        'A clear route from service information to enquiry helps turn interest into a useful conversation.'
+      ['03 / Project flow', 'Make it easier to move forward', [
+        'By bringing service information and collaboration into one experience, the portal helps everyone understand what is happening and what comes next.'
       ]]
     ]
   },
