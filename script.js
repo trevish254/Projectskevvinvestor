@@ -302,10 +302,10 @@ const projects = [
     ]
   },
   {
-    id: 'ford-pickup-walkaround',
-    title: 'Ford Pickup Walkaround',
-    mediaAlt: 'Presenter-led walkaround of a blue Ford pickup at a vehicle lot, including engine-bay detail',
-    metadata: [['Project', 'Automotive walkaround'], ['Subject', 'Blue Ford pickup'], ['Cut', '35.24 seconds · portrait video']],
+    id: 'foton-pickup-walkaround',
+    title: 'Foton Pickup Walkaround',
+    mediaAlt: 'Presenter-led walkaround of a blue Foton pickup at a vehicle lot, including engine-bay detail',
+    metadata: [['Project', 'Automotive walkaround'], ['Subject', 'Blue Foton pickup'], ['Cut', '35.24 seconds · portrait video']],
     paragraphs: [
       'A presenter-led vehicle feature that moves from an introduction in the lot to exterior details and an open-hood engine view.',
       'The sequence has the shape of a practical sales walkaround: establish the vehicle, show the body and front end, then get closer to the mechanical detail.'
@@ -620,7 +620,7 @@ const featuredArchiveDetails = [
   ['Menswear · office editorial', 'Suit and accessory details', 'Portrait video · 11 sec'],
   ['Formalwear · editorial teaser', 'Blush gown and portrait', 'Portrait video · 3 sec'],
   ['Streetwear · outdoor lookbook', 'Blue and denim styling', 'Portrait video · 15 sec'],
-  ['Automotive · Ford pickup', 'Exterior and engine walkaround', 'Portrait video · 35 sec']
+  ['Automotive · Foton pickup', 'Exterior and engine walkaround', 'Portrait video · 35 sec']
 ];
 
 document.querySelectorAll('.archive-item').forEach((item, index) => {
