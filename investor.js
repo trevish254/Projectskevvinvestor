@@ -1,5 +1,35 @@
 const downloadPdfButton = document.querySelector('#investor-download-pdf');
-downloadPdfButton?.addEventListener('click', () => window.print());
+downloadPdfButton?.addEventListener('click', async () => {
+  if (downloadPdfButton.disabled) return;
+  const originalLabel = downloadPdfButton.textContent;
+  downloadPdfButton.disabled = true;
+  downloadPdfButton.textContent = 'Preparing PDF…';
+
+  const imagePromises = [...document.images].map((image) => {
+    image.loading = 'eager';
+    const decodeImage = () => image.decode?.().catch(() => undefined) || Promise.resolve();
+    if (image.complete) return decodeImage();
+    return new Promise((resolve) => {
+      image.addEventListener('load', () => resolve(decodeImage()), { once: true });
+      image.addEventListener('error', resolve, { once: true });
+      window.setTimeout(resolve, 10000);
+    });
+  });
+
+  await Promise.race([
+    Promise.all([...imagePromises, document.fonts?.ready]),
+    new Promise((resolve) => window.setTimeout(resolve, 12000))
+  ]);
+  await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+  const restoreButton = () => {
+    downloadPdfButton.disabled = false;
+    downloadPdfButton.textContent = originalLabel;
+  };
+  window.addEventListener('afterprint', restoreButton, { once: true });
+  window.print();
+  window.setTimeout(restoreButton, 1500);
+});
 
 const advantageSteps = [...document.querySelectorAll('.advantage-step[data-advantage]')];
 const advantageScenes = [...document.querySelectorAll('.advantage-scene[data-scene]')];

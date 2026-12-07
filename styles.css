@@ -644,6 +644,7 @@ body.detail-open .detail-view { position: fixed; inset: 0; z-index: 5; display: 
 .zones-introduction-heading > p:last-child { grid-column: 2; grid-row: 2; max-width: 650px; margin: 0; color: #77746d; font-size: 13px; line-height: 1.55; }
 .zones-introduction-media { margin: 0; overflow: hidden; background: #e8e7df; }
 .zones-introduction-media video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.zones-print-poster { display: none !important; }
 .vaniljehimmel-section { padding: 0 clamp(24px, 4.5vw, 64px) clamp(84px, 11vh, 128px); background: #f6f5f1; color: #33332f; }
 .vaniljehimmel-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; padding: 0 0 10px; }
 .vaniljehimmel-heading h2 { margin: 0; font-size: clamp(44px, 6.1vw, 82px); font-weight: 400; letter-spacing: -.075em; line-height: .98; }
@@ -1010,11 +1011,6 @@ body.detail-open .detail-view { position: fixed; inset: 0; z-index: 5; display: 
   .investor-page .sidebar,
   .investor-page .mobile-header,
   .investor-page .investor-pdf-button,
-  .investor-page .designer-gallery-controls,
-  .investor-page .designer-founder-selectors,
-  .investor-page .marble-actions,
-  .investor-page .marble-navigation,
-  .investor-page .marble-remix,
   .investor-page .video-audio-toggle { display: none !important; }
   .investor-page .content {
     width: 100% !important;
@@ -1128,6 +1124,8 @@ body.detail-open .detail-view { position: fixed; inset: 0; z-index: 5; display: 
   .competitive-row > * { grid-column: auto !important; grid-row: auto !important; }
   .competitive-number { grid-column: auto !important; grid-row: auto !important; }
   .vaniljehimmel-section { padding: 8mm 10mm !important; }
+  .zones-introduction-media video { display: none !important; }
+  .zones-print-poster { display: block !important; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
   .vaniljehimmel-heading h2 { font-size: 32pt !important; }
   .vaniljehimmel-hero img { max-height: 105mm; aspect-ratio: 2 / 1; }
   .vaniljehimmel-info { grid-template-columns: .8fr 1.2fr !important; gap: 10mm !important; padding-top: 8mm !important; }
