@@ -258,6 +258,7 @@ const projects = [
   },
 ];
 let lastServiceTrigger = null;
+let detailReturnScrollY = 0;
 
 function syncVideoAudioButton(video, button, audioTrack = null) {
   if (!video || !button) return;
@@ -337,6 +338,16 @@ function setDetailVisible(visible) {
     detailView?.setAttribute('hidden', '');
     if (lastServiceTrigger?.isConnected) lastServiceTrigger.focus();
   }
+}
+
+function restoreDetailReturnPosition() {
+  requestAnimationFrame(() => {
+    const root = document.documentElement;
+    const previousScrollBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(0, detailReturnScrollY);
+    root.style.scrollBehavior = previousScrollBehavior;
+  });
 }
 
 function renderDetail(id, type) {
@@ -436,6 +447,7 @@ function renderDetail(id, type) {
 }
 
 function openDetail(id, type, trigger = null, replace = false) {
+  if (!document.body.classList.contains('detail-open')) detailReturnScrollY = window.scrollY;
   if (!renderDetail(id, type)) return;
   if (trigger) lastServiceTrigger = trigger;
   const route = `#/${type === 'project' ? 'projects' : 'services'}/${id}`;
@@ -452,6 +464,7 @@ function closeDetail() {
   window.history.replaceState({}, '', detailView?.dataset.detailType === 'project' ? '#featured-works' : '#services');
   document.title = 'Projectskevv - Investor Presentation';
   setDetailVisible(false);
+  restoreDetailReturnPosition();
 }
 
 function detailRouteFromHash() {
@@ -501,6 +514,7 @@ window.addEventListener('popstate', () => {
   else {
     document.title = 'Projectskevv - Investor Presentation';
     setDetailVisible(false);
+    restoreDetailReturnPosition();
   }
 });
 
