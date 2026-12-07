@@ -154,7 +154,7 @@ const projects = [
     id: 'moon-valley',
     title: 'Moon Valley',
     mediaAlt: 'Isometric 3D visualization of a furnished Moon Valley residence in Nairobi',
-    website: 'Moonvalley/',
+    website: 'https://projectskevvinvestor.vercel.app/Moonvalley/index.html',
     websiteLabel: 'Visit Moon Valley',
     metadata: [['Project', 'Property visualization'], ['Location', 'Nairobi, Kenya'], ['Experience', 'Interactive residence selector']],
     paragraphs: [
@@ -177,7 +177,7 @@ const projects = [
     id: 'in-common-with',
     title: 'In Common With',
     mediaAlt: 'Geometric blue crystal pendant light for In Common With',
-    website: 'Moonvalley/in-common-with/',
+    website: 'https://projectskevvinvestor.vercel.app/Moonvalley/in-common-with/index.html',
     websiteLabel: 'Visit In Common With',
     metadata: [['Project', 'Lighting e-commerce experience'], ['Brand', 'In Common With · Brooklyn'], ['Focus', 'Product discovery and catalog']],
     paragraphs: [
