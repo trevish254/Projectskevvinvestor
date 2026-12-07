@@ -146,6 +146,8 @@ body.detail-open .detail-view { position: fixed; inset: 0; z-index: 5; display: 
 .detail-copy h1 { margin: 8px 16px 0; font-size: 30px; line-height: 1.25; font-weight: 400; letter-spacing: -.055em; }
 .detail-metadata { gap: 4px; margin: 20px 16px 12px; font-size: 12px; line-height: 1.25; }
 .detail-metadata > div { grid-template-columns: 33.5% minmax(0, 1fr); }
+.detail-project-link { display: inline-flex; margin: 0 16px 18px; padding: 8px 0; font-size: 12px; text-underline-offset: 3px; }
+.detail-project-link[hidden] { display: none; }
 .description-block { padding: 23px 16px 16px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .description-block h2, .detail-gallery h2 { margin: 0; font-size: 20px; font-weight: 400; letter-spacing: -.035em; }
 .description-block h2 { margin-bottom: 24px; }

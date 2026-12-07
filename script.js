@@ -3,6 +3,7 @@ const detailView = document.querySelector('.detail-view');
 const detailTitle = document.querySelector('#service-detail-title');
 const detailVisual = document.querySelector('#service-detail-visual');
 const detailMetadata = document.querySelector('#service-detail-metadata');
+const detailProjectLink = document.querySelector('[data-detail-project-link]');
 const detailDescription = document.querySelector('#service-detail-description');
 const detailCapabilities = document.querySelector('#service-detail-capabilities');
 const detailSectionHeading = document.querySelector('#service-detail-capabilities-heading');
@@ -153,6 +154,8 @@ const projects = [
     id: 'moon-valley',
     title: 'Moon Valley',
     mediaAlt: 'Isometric 3D visualization of a furnished Moon Valley residence in Nairobi',
+    website: 'Moonvalley/',
+    websiteLabel: 'Visit Moon Valley',
     metadata: [['Project', 'Property visualization'], ['Location', 'Nairobi, Kenya'], ['Experience', 'Interactive residence selector']],
     paragraphs: [
       'A digital property experience for Moon Valley Residences, designed to help prospective buyers explore the development and its apartments.',
@@ -174,6 +177,8 @@ const projects = [
     id: 'in-common-with',
     title: 'In Common With',
     mediaAlt: 'Geometric blue crystal pendant light for In Common With',
+    website: 'Moonvalley/in-common-with/',
+    websiteLabel: 'Visit In Common With',
     metadata: [['Project', 'Lighting e-commerce experience'], ['Brand', 'In Common With · Brooklyn'], ['Focus', 'Product discovery and catalog']],
     paragraphs: [
       'A digital storefront concept for In Common With, built around the character of the lighting collection and the way each fixture changes a room.',
@@ -195,6 +200,8 @@ const projects = [
     id: 'aurora-assistant',
     title: 'Aurora Assistant',
     mediaAlt: 'Aurora AI assistant workspace with project chat and research tools',
+    website: 'https://aurora-ai-assistant-1012164065236.europe-west2.run.app/',
+    websiteLabel: 'Visit Aurora Assistant',
     metadata: [['Project', 'AI assistant workspace'], ['Platform', 'Morphosis AI Studio'], ['Focus', 'Research, writing, and collaboration']],
     paragraphs: [
       'An AI workspace for research and creative work, centered on a conversational assistant that helps move from a prompt to a structured response.',
@@ -381,6 +388,16 @@ function renderDetail(id, type) {
   document.title = `${entry.title} | Projectskevv`;
   detailAboutHeading.textContent = type === 'project' ? 'About this project' : 'About this service';
   detailSectionHeading.textContent = type === 'project' ? 'Project details' : 'Each part, considered';
+  if (detailProjectLink) {
+    const showProjectLink = type === 'project' && Boolean(entry.website);
+    detailProjectLink.hidden = !showProjectLink;
+    if (showProjectLink) {
+      detailProjectLink.href = entry.website;
+      detailProjectLink.textContent = `${entry.websiteLabel} ↗`;
+    } else {
+      detailProjectLink.removeAttribute('href');
+    }
+  }
   detailView.querySelector('.collection-back').textContent = type === 'project' ? '← Projects' : '← Services';
   detailView.querySelector('.collection-back').setAttribute('href', type === 'project' ? '#featured-works' : '#services');
 

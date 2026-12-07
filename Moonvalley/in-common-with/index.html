@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fafaf9">
+<title>Lighting - In Common With</title>
+<meta name="description" content="A responsive lighting collection inspired by In Common With.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+	font-family: 'DM Sans', Arial, sans-serif;
+	font-synthesis: none;
+	text-rendering: optimizeLegibility;
+	-webkit-font-smoothing: antialiased;
+	--paper: #fafaf9;
+	--ink: #4a0a05;
+	--muted: #806b67;
+	--rule: #6d2922;
+	--photo-ground: #e5e0d5;
+	--gutter: 12px;
+	--page-edge: 24px;
+	--catalog-top: clamp(160px, 28.8vh, 238px);
+	color: var(--ink);
+	background: var(--paper);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: #fafaf9; }
+body { isolation: isolate; min-width: 320px; min-height: 100svh; margin: 0; color: var(--ink); background: #fafaf9; font-size: 14px; line-height: 1.25; transition: color .25s ease; }
+.background-tint { position: fixed; z-index: 0; inset: 0; background: rgb(36 34 32 / 18%); opacity: 0; pointer-events: none; transition: opacity 2.4s cubic-bezier(.42, 0, .25, 1); }
+body[data-theme='dark'] .background-tint { opacity: 1; }
+button, input, select { color: inherit; font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+[hidden] { display: none !important; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+.site-header { position: absolute; z-index: 20; inset: 0 0 auto; display: grid; grid-template-columns: minmax(190px, 1fr) auto minmax(390px, 1fr); align-items: center; column-gap: clamp(28px, 5vw, 76px); min-height: 64px; padding: 18px calc(var(--page-edge) + 14px) 18px var(--page-edge); pointer-events: none; }
+.site-header a, .site-header button { pointer-events: auto; }
+.wordmark, .footer-wordmark { width: max-content; font-size: 20px; font-weight: 700; letter-spacing: -.055em; white-space: nowrap; }
+.primary-nav, .utility-nav { display: flex; align-items: center; }
+.primary-nav { justify-self: center; gap: clamp(28px, 4vw, 54px); font-size: 18px; white-space: nowrap; }
+.utility-nav { display: flex; justify-content: flex-end; align-items: center; gap: clamp(14px, 2vw, 28px); white-space: nowrap; font-size: 13px; }
+.search-toggle, .cart-button { padding: 0; border: 0; background: transparent; }
+.cart-button { position: relative; display: inline-flex; align-items: center; justify-self: end; white-space: nowrap; }
+.cart-button__label-wrap { position: relative; }
+.cart-button__number-wrap { position: absolute; top: 50%; right: 0; display: grid; width: 25px; height: 25px; place-items: center; transform: translateY(-50%); pointer-events: none; }
+.cart-button__number-bg { grid-area: 1 / 1; width: 25px; height: 25px; border-radius: 50%; background: var(--rule); opacity: 0; }
+.cart-button__number { font-variant-numeric: tabular-nums; }
+.mobile-actions { display: none; }
+.search-panel { position: absolute; z-index: 25; top: 64px; right: var(--page-edge); display: flex; width: min(360px, calc(100vw - 32px)); align-items: center; padding: 12px 14px; background: var(--paper); border: 1px solid var(--rule); }
+.search-panel input { width: 100%; border: 0; outline: 0; color: var(--ink); background: transparent; }
+.search-close { padding: 0 0 0 10px; border: 0; background: transparent; font-size: 21px; }
+.mobile-menu { position: absolute; z-index: 25; top: calc(100% - 7px); right: var(--page-edge); display: grid; min-width: 190px; padding: 13px 16px; background: var(--paper); border: 1px solid var(--rule); }
+.mobile-menu a { padding: 8px 0; }
+
+.catalog { position: relative; z-index: 1; padding: var(--catalog-top) calc(var(--page-edge) + 14px) 92px var(--page-edge); }
+.theme-row { position: sticky; z-index: 11; top: 0; display: flex; width: max-content; align-items: center; gap: 8px; margin: -32px calc(var(--page-edge) + 14px) 12px auto; background: transparent; }
+.theme-label { line-height: 1; }
+.theme-toggle { display: inline-flex; width: 36px; height: 20px; align-items: center; padding: 2px; border: 1px solid var(--rule); border-radius: 99px; background: transparent; }
+.theme-toggle span { width: 12px; height: 12px; border-radius: 50%; background: var(--ink); transition: transform .22s ease; }
+body[data-theme='dark'] .theme-toggle span { transform: translateX(16px); }
+.catalog-layout { display: grid; grid-template-columns: minmax(210px, 18vw) minmax(0, 1fr); gap: 10px; align-items: start; }
+.category-sidebar { position: sticky; top: 24px; padding-top: 10px; border-top: 1px solid var(--rule); /* taste-skill-ignore: the supplied storefront reference separates its category rail with this signature divider */ }
+.category-group { display: grid; gap: 2px; margin-bottom: 23px; }
+.category-group--top { margin-bottom: 23px; }
+.category-link { width: max-content; max-width: 100%; padding: 0; border: 0; color: var(--ink); background: transparent; line-height: 1.28; text-align: left; }
+.category-link.is-active::before { content: '• '; }
+.category-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.category-subgroup { display: grid; gap: 1px; padding-left: 16px; }
+.category-subgroup .category-link { line-height: 1.25; }
+.catalog-content { position: relative; min-width: 0; }
+.desktop-toolbar { position: sticky; z-index: 10; top: 24px; display: flex; min-height: 49px; align-items: flex-start; justify-content: space-between; padding-top: 9px; border-top: 1px solid var(--rule); background: transparent; /* taste-skill-ignore: retained from the supplied storefront reference */ }
+.desktop-toolbar h1, .mobile-catalog-title { margin: 0; font-size: 25px; font-weight: 400; letter-spacing: -.035em; line-height: 1.1; }
+.product-count { margin-left: 2px; font-size: 12px; vertical-align: super; letter-spacing: 0; }
+.toolbar-controls { display: flex; align-items: center; gap: clamp(42px, 9vw, 150px); }
+.filter-control { position: relative; }
+.filter-toggle { padding: 0; border: 0; background: transparent; white-space: nowrap; }
+.filter-toggle[aria-expanded='true'] { text-decoration: underline; text-underline-offset: 3px; }
+.filter-panel { position: absolute; z-index: 12; top: calc(100% + 14px); right: 0; display: grid; width: 232px; gap: 10px; padding: 16px; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); }
+.filter-panel select { width: 100%; padding: 7px 4px; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; background: transparent; }
+.filter-check { display: flex; align-items: center; gap: 8px; }
+.filter-check input { accent-color: var(--ink); }
+.view-controls { display: flex; align-items: baseline; gap: 13px; }
+.view-controls span { margin-right: 2px; }
+.view-controls button { padding: 0; border: 0; background: transparent; }
+.view-controls button.is-active { text-decoration: underline; text-underline-offset: 3px; }
+.mobile-catalog-title, .mobile-catalog-tools { display: none; }
+.mobile-theme-row { display: none; }
+.products__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 31px var(--gutter); margin: 11px 0 0; padding: 0; list-style: none; }
+.catalog-content.view-small .products__list { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.catalog-content.view-large .products__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.products__item { position: relative; min-width: 0; display: flex; flex-direction: column; align-items: stretch; gap: 6px; animation: product-in .38s cubic-bezier(.2,.7,.25,1) both; animation-delay: calc(var(--card-order, 0) * 12ms); }
+@keyframes product-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.products__images { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--photo-ground); }
+.products__product-link { position: absolute; inset: 0; display: block; }
+.products__main-image, .products__theme-image { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: opacity 1.45s cubic-bezier(.4,0,.2,1), transform .55s cubic-bezier(.2,.7,.25,1); }
+.products__main-image { opacity: 1; }
+.products__theme-image { opacity: 0; }
+body[data-theme='dark'] .products__main-image { opacity: 0; }
+body[data-theme='dark'] .products__theme-image { opacity: 1; }
+.products__item:hover .products__main-image, .products__item:hover .products__theme-image { transform: scale(1.025); }
+.products__gallery { position: absolute; inset: 0; display: grid; grid-template: 100% / 100%; opacity: 0; visibility: hidden; }
+.products__gallery-item { grid-area: 1 / 1; display: block; width: 100%; height: 100%; object-fit: cover; }
+.products__meta { display: flex; min-height: 36px; flex-direction: column; align-items: flex-start; gap: 1px; font-size: 14px; line-height: 1.15; }
+.products__name { min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.products__price { font-variant-numeric: tabular-nums; }
+.products__name-row { display: flex; min-width: 0; align-items: baseline; gap: 3px; }
+.product-badge { flex: 0 0 auto; color: #56747e; font-size: 10px; line-height: 1; }
+.products__cta { position: absolute; z-index: 3; right: 9px; bottom: 9px; display: grid; width: 24px; height: 24px; place-items: center; padding: 0; border: 0; border-radius: 0; color: var(--ink); background: transparent; font-family: Arial, sans-serif; font-size: 27px; font-weight: 300; line-height: 1; opacity: 0; transform: translateY(5px); transition: opacity .2s ease, transform .2s ease; }
+.products__cta:hover { background: transparent; opacity: .62; }
+.products__item:hover .products__cta, .products__cta:focus-visible { opacity: 1; transform: translateY(0); }
+.empty-results { margin: 20px 0; }
+.site-footer { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr auto; gap: 10px 24px; align-items: baseline; padding: 32px var(--page-edge) 28px; border-top: 1px solid var(--rule); /* taste-skill-ignore: repeats the supplied catalog's editorial divider */ }
+.footer-wordmark { font-size: 23px; }
+.site-footer > p { margin: 0; }
+.image-credit { grid-column: 1 / -1; color: var(--muted); font-size: 12px; }
+.image-credit a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+.cart { position: fixed; z-index: 100; inset: 0; pointer-events: none; }
+.cart[aria-hidden='false'] { pointer-events: auto; }
+.cart__bg { position: absolute; inset: 0; background: rgb(40 24 20 / 22%); opacity: 0; }
+.cart__inner { position: absolute; top: 16px; right: 16px; display: flex; width: min(540px, calc(100vw - 32px)); height: calc(100svh - 32px); flex-direction: column; padding: 68px 24px 20px; transform: translateX(110%); }
+.cart__inner-bg { position: absolute; z-index: 0; inset: 0; background: var(--paper); }
+.cart__inner > *:not(.cart__inner-bg) { position: relative; z-index: 1; }
+.cart__inner-close { position: absolute; top: 20px; right: 22px; padding: 0; border: 0; background: none; }
+.cart__heading { margin: 0 0 20px; font-size: 25px; font-weight: 400; }
+.cart-empty { margin: auto 0; }
+.cart-items { display: flex; flex: 1; flex-direction: column; gap: 22px; min-height: 0; overflow: auto; padding: 4px 0 22px; }
+.cart-item { position: relative; display: grid; grid-template-columns: 88px minmax(0, 1fr); align-items: center; gap: 16px; }
+.cart-item__visual { position: relative; width: 88px; height: 105px; overflow: hidden; background: var(--photo-ground); }
+.cart-item__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 1.45s cubic-bezier(.4,0,.2,1); }
+.cart-item__img--on { opacity: 0; }
+body[data-theme='dark'] .cart-item__img--off { opacity: 0; }
+body[data-theme='dark'] .cart-item__img--on { opacity: 1; }
+.cart-item__details { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: start; }
+.cart-item__details-title { font-size: 14px; }
+.cart-item__remove-btn { padding: 0; border: 0; color: var(--muted); background: none; text-decoration: underline; }
+.cart-item__details-wrap { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.cart-item__details-label { color: var(--muted); }
+.cart-item__details-actions { display: flex; align-items: center; gap: 10px; }
+.cart-item__details-actions button { width: 28px; height: 28px; border: 1px solid var(--rule); background: transparent; }
+.cart-item__quantity { min-width: 1ch; text-align: center; }
+.cart-item__details-price { font-variant-numeric: tabular-nums; }
+.cart-total { padding-top: 16px; border-top: 1px solid var(--rule); /* taste-skill-ignore: cart drawer follows the supplied storefront's rule treatment */ }
+.cart-total__inner { display: grid; grid-template-columns: 1fr auto; gap: 12px; }
+.cart-total__label, .cart-total__amount { font-size: 17px; }
+.cart-total__taxes { color: var(--muted); font-size: 12px; }
+.cart-total__checkout-btn { grid-column: 1 / -1; display: block; width: 100%; padding: 13px 12px; color: var(--paper); background: var(--ink); text-align: center; }
+.cart-total__checkout-btn:hover { text-decoration: none; opacity: .85; }
+body.cart-open { overflow: hidden; }
+
+@media (max-width: 1050px) {
+	:root { --page-edge: 20px; --gutter: 10px; --catalog-top: clamp(142px, 24vh, 200px); }
+	.site-header { grid-template-columns: minmax(160px, 1fr) auto minmax(320px, 1fr); column-gap: 24px; }
+	.primary-nav { gap: 26px; font-size: 16px; }
+	.utility-nav { gap: 14px; font-size: 12px; }
+	.catalog-layout { grid-template-columns: minmax(180px, 18vw) minmax(0, 1fr); }
+	.products__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.catalog-content.view-small .products__list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+	.catalog-content.view-large .products__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.toolbar-controls { gap: 45px; }
+}
+
+@media (max-width: 900px) {
+	:root { --page-edge: 20px; --gutter: 12px; --catalog-top: 0px; }
+	.site-header { position: relative; grid-template-columns: 1fr auto; min-height: 60px; padding: 20px calc(var(--page-edge) + 14px) 0 var(--page-edge); }
+	.wordmark { font-size: 19px; }
+	.primary-nav, .utility-nav { display: none; }
+	.mobile-actions { display: flex; align-items: stretch; justify-self: end; }
+	.mobile-actions button { min-width: 48px; height: 40px; padding: 0 14px; border: 1px solid var(--rule); color: var(--ink); background: transparent; }
+	.mobile-actions .mobile-cart-button { min-width: 42px; padding-inline: 10px; }
+	.mobile-cart-count { display: block; }
+	.catalog { padding: clamp(34px, 4.4vh, 42px) calc(var(--page-edge) + 14px) 72px var(--page-edge); }
+	.theme-row { display: none; }
+	.catalog-layout { display: block; }
+	.category-sidebar { display: none; }
+	.desktop-toolbar { display: none; }
+	.mobile-catalog-tools { position: sticky; z-index: 14; top: 0; display: grid; grid-template-columns: 1fr auto; background: transparent; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); /* taste-skill-ignore: supplied tablet and mobile reference uses these catalog separators */ }
+	.mobile-category-toggle, .mobile-catalog-tools > .filter-toggle { height: 30px; padding: 0; border: 0; color: var(--ink); background: transparent; text-align: left; }
+	.mobile-catalog-tools > .filter-toggle { text-align: right; }
+	.mobile-theme-row { display: flex; min-height: 34px; align-items: flex-start; justify-content: flex-end; gap: 8px; padding-top: 11px; }
+	.mobile-theme-row .theme-label { display: none; }
+	.mobile-theme-row { display: flex; }
+	.mobile-catalog-title { display: block; margin: 14px 0 25px; font-size: 22px; }
+	.products__list, .catalog-content.view-small .products__list, .catalog-content.view-large .products__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 23px var(--gutter); margin-top: 0; }
+	.mobile-categories { position: absolute; z-index: 15; top: calc(100% + 1px); left: 0; display: grid; width: min(320px, 100%); gap: 8px; padding: 14px; background: var(--paper); border: 1px solid var(--rule); }
+	.mobile-categories .category-link { padding: 3px 0; }
+	.mobile-categories .category-subgroup { gap: 2px; }
+	.mobile-categories .category-group { margin: 0; }
+	.filter-panel { top: calc(100% + 4px); }
+	.site-footer { padding-inline: var(--page-edge); }
+}
+
+@media (max-width: 430px) {
+	:root { --page-edge: 14px; --gutter: 7px; }
+	.site-header { min-height: 43px; padding: 10px var(--page-edge) 0; }
+	.wordmark { font-size: 16px; }
+	.mobile-actions button { min-width: 42px; height: 26px; padding: 0 12px; font-size: 12px; }
+	.mobile-actions .mobile-cart-button { min-width: 24px; padding: 0 9px; }
+	.catalog { padding: 13px 16px 50px var(--page-edge); }
+	.mobile-catalog-tools { grid-template-columns: 1fr auto; }
+	.mobile-category-toggle, .mobile-catalog-tools > .filter-toggle { height: 24px; font-size: 12px; }
+	.mobile-theme-row { min-height: 16px; padding-top: 3px; gap: 7px; font-size: 11px; }
+	.theme-toggle { width: 33px; height: 18px; }
+	body[data-theme='dark'] .theme-toggle span { transform: translateX(13px); }
+	.mobile-catalog-title { margin: 4px 0 8px; font-size: 17px; }
+	.products__list, .catalog-content.view-small .products__list, .catalog-content.view-large .products__list { gap: 20px var(--gutter); }
+	.products__meta { min-height: 33px; font-size: 11px; }
+	.product-badge { font-size: 9px; }
+	.products__cta { right: 6px; bottom: 6px; width: 24px; height: 24px; font-size: 26px; }
+	.site-footer { grid-template-columns: 1fr; gap: 6px; }
+	.image-credit { grid-column: auto; }
+	.cart__inner { top: 8px; right: 8px; width: calc(100vw - 16px); height: calc(100svh - 16px); padding: 58px 15px 15px; }
+	.cart__inner-close { top: 16px; right: 15px; }
+	.cart-item { grid-template-columns: 62px 1fr; gap: 11px; }
+	.cart-item__visual { width: 62px; height: 76px; }
+	.cart-item__details { gap: 7px; font-size: 12px; }
+	.cart-item__details-label, .cart-item__details-price { font-size: 11px; }
+}
+
+@media (hover: none) {
+	.products__cta { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.background-tint, .products__main-image, .products__theme-image, .cart-item__img { transition-duration: 2.4s !important; transition-timing-function: cubic-bezier(.42, 0, .25, 1) !important; }
+}
+
+
+.catalog-toolbar-row { display:flex; align-items:center; justify-content:space-between; gap:20px; }
+.products__name-row { max-width:100%; }
+.cart__inner { transition:transform .55s cubic-bezier(.2,.7,.25,1); }
+.cart.is-open .cart__inner { transform:translateX(0); }
+.cart.is-open .cart__bg { opacity:1; }
+.cart__bg { transition:opacity .25s ease; }
+.cart__heading,.cart-empty,.cart-items,.cart-total { transition:opacity .3s ease,transform .3s ease; }
+.cart:not(.is-open) .cart__inner > *:not(.cart__inner-bg) { opacity:0; transform:translateY(12px); }
+@media(max-width:900px){.cart__inner{transform:translateX(110%)}.cart.is-open .cart__inner{transform:translateX(0)}}
+
+</style>
+</head>
+<body data-theme="light">
+<div class="background-tint" aria-hidden="true"></div>
+<header class="site-header">
+  <a class="wordmark" href="#shop" aria-label="In Common With home">In Common With</a>
+  <nav class="primary-nav" aria-label="Main navigation"><a href="#shop">Shop</a><a href="#collections">Collections</a><a href="https://www.incommonwith.com/pages/showroom">Showroom</a></nav>
+  <nav class="utility-nav" aria-label="More links"><a href="#about">Info</a><a href="https://www.incommonwith.com/pages/trade-program">Trade</a><button type="button" class="search-toggle" aria-expanded="false" aria-controls="search-panel">Search</button><a href="https://www.incommonwith.com/account/login">Sign In</a><button type="button" class="cart-button" aria-label="Open cart">Cart (<span class="cart-count">0</span>)</button></nav>
+  <div class="mobile-actions"><button type="button" class="mobile-cart-button cart-button" aria-label="Open cart"><span class="mobile-cart-count">0</span></button><button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu">Menu</button></div>
+  <div class="search-panel" id="search-panel" hidden><label class="visually-hidden" for="product-search">Search products</label><input id="product-search" type="search" placeholder="Search lighting" autocomplete="off"><button type="button" class="search-close" aria-label="Close search">&times;</button></div>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden><a href="#shop">Shop</a><a href="#collections">Collections</a><a href="https://www.incommonwith.com/pages/showroom">Showroom</a><a href="#about">Info</a><a href="https://www.incommonwith.com/pages/trade-program">Trade</a><a href="https://www.incommonwith.com/account/login">Sign In</a></nav>
+</header>
+<main id="shop" class="catalog">
+  <div class="theme-row"><span class="theme-label">Light:</span><button type="button" class="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false"><span></span></button></div>
+  <div class="mobile-catalog-tools"><button type="button" class="mobile-category-toggle" aria-expanded="false" aria-controls="mobile-categories"><span class="mobile-category-label">+ All Products</span></button><button type="button" class="filter-toggle" aria-expanded="false" aria-controls="filter-panel">+ Filter</button><div class="mobile-categories" id="mobile-categories" hidden></div></div>
+  <div class="mobile-theme-row"><span class="theme-label">Light:</span><button type="button" class="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false"><span></span></button></div>
+  <div class="catalog-layout">
+    <aside class="category-sidebar" aria-label="Product categories">
+      <div class="category-group category-group--top"><button class="category-link is-active" data-filter="all">All Products</button><button class="category-link" data-filter="new">New Arrivals</button><button class="category-link" data-filter="sample">Finish Samples</button><button class="category-link" data-filter="quick">Quick Ship</button></div>
+      <div class="category-group"><button class="category-link" data-filter="lighting">Lighting</button><div class="category-subgroup"><button class="category-link" data-filter="lighting">All Lighting</button><button class="category-link" data-filter="Chandelier">Chandeliers</button><button class="category-link" data-filter="Pendant">Pendants</button><button class="category-link" data-filter="Flush Mount">Flush Mounts</button><button class="category-link" data-filter="Surface Mount">Surface Mounts</button><button class="category-link" data-filter="Sconce">Sconces</button><button class="category-link" data-filter="Table Lamp">Table Lamps</button><button class="category-link" data-filter="Floor Lamp">Floor Lamps</button><button class="category-link" data-filter="Portable Table Lamp">Portable Table Lamps</button><button class="category-link" data-filter="Outdoor">Outdoor</button><button class="category-link" data-filter="ADA">ADA Compliant</button></div></div>
+      <div class="category-group"><button class="category-link" data-filter="collections">Collections</button></div>
+    </aside>
+    <section class="catalog-content" aria-labelledby="catalog-title">
+      <div class="desktop-toolbar"><h1 id="catalog-title">All Products<sup class="product-count">16</sup></h1><div class="toolbar-controls"><div class="filter-control"><button type="button" class="filter-toggle" aria-expanded="false" aria-controls="filter-panel">+ Filter</button></div><div class="view-controls" role="group" aria-label="Product image size"><span>View:</span><button type="button" data-view="small" aria-label="Small product images">S</button><button type="button" data-view="medium" class="is-active" aria-label="Medium product images">M</button><button type="button" data-view="large" aria-label="Large product images">L</button></div></div></div>
+      <div class="filter-panel" id="filter-panel" hidden><label for="sort-products">Sort by</label><select id="sort-products"><option value="featured">Featured</option><option value="price-ascending">Price: low to high</option><option value="price-descending">Price: high to low</option><option value="name">Name</option></select><label class="filter-check"><input type="checkbox" id="new-only"> New arrivals</label><label class="filter-check"><input type="checkbox" id="quick-only"> Quick ship</label></div>
+      <h1 class="mobile-catalog-title" id="mobile-catalog-title">All Products<sup class="product-count">16</sup></h1>
+      <ul class="products__list" aria-live="polite"></ul><p class="empty-results" hidden>No products match this selection.</p>
+    </section>
+  </div>
+</main>
+<footer class="site-footer" id="about"><a class="footer-wordmark" href="#shop">In Common With</a><p>Thoughtful lighting, made in Brooklyn.</p><p class="image-credit">Product imagery supplied via Cloudinary.</p></footer>
+<aside class="cart" aria-hidden="true"><div class="cart__bg" data-cart-close></div><div class="cart__inner" role="dialog" aria-modal="true" aria-label="Your cart"><div class="cart__inner-bg"></div><button type="button" class="cart__inner-close">Close &times;</button><h2 class="cart__heading">Your cart</h2><p class="cart-empty">Your cart is empty.</p><div class="cart-items" aria-live="polite"></div><div class="cart-total cart-grid"><div class="cart-total__inner"><div class="cart-total__label">Subtotal</div><div class="cart-total__amount">$0</div><div class="cart-total__taxes">Shipping and taxes calculated at checkout.</div><a class="cart-total__checkout-btn button" href="https://www.incommonwith.com/collections/all-products">Continue on In Common With &rarr;</a></div></div></div></aside>
+<script>
+const catalogProducts = [{"id": "product-01", "name": "Pendant Geometric Crystal Blue", "price": 13000, "category": "Pendant", "image": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988151/pendant-geometric-crystal-blue-off_yxiqkc.jpg", "href": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988151/pendant-geometric-crystal-blue-off_yxiqkc.jpg", "isNew": false, "isQuickShip": false, "isSample": false, "imageOn": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988159/pendant-geometric-crystal-blue-on_v1pxkk.jpg"}, {"id": "product-02", "name": "Wall Sconce Glass Orb", "price": 5000, "category": "Sconce", "image": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988151/wall-sconce-glass-orb-off_m7p997.jpg", "href": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988151/wall-sconce-glass-orb-off_m7p997.jpg", "isNew": false, "isQuickShip": false, "isSample": false, "imageOn": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988144/wall-sconce-glass-orb-on_fu0f7m.jpg"}, {"id": "product-03", "name": "Pendant Geometric Metal", "price": 8000, "category": "Pendant", "image": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988148/pendant-geometric-metal-off_pn3enf.jpg", "href": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988148/pendant-geometric-metal-off_pn3enf.jpg", "isNew": false, "isQuickShip": false, "isSample": false, "imageOn": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988148/pendant-geometric-metal-on_ojbgyr.jpg"}, {"id": "product-04", "name": "Wall Sconce Cylinder Brass", "price": 1850, "category": "Sconce", "image": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988146/wall-sconce-cylinder-brass-off_kxbmqw.jpg", "href": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988146/wall-sconce-cylinder-brass-off_kxbmqw.jpg", "isNew": false, "isQuickShip": false, "isSample": false, "imageOn": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988146/wall-sconce-cylinder-brass-on_ul9anb.jpg"}, {"id": "product-05", "name": "Ceiling Sputnik Metal", "price": 2900, "category": "Surface Mount", "image": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988144/ceiling-sputnik-metal-off_ozctug.jpg", "href": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988144/ceiling-sputnik-metal-off_ozctug.jpg", "isNew": false, "isQuickShip": false, "isSample": false, "imageOn": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988139/ceiling-sputnik-metal-on_t6szfg.jpg"}, {"id": "product-06", "name": "Chandelier Classic Crystal", "price": 2750, "category": "Chandelier", "image": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988143/chandelier-classic-crystal-off_nabtiw.jpg", "href": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988143/chandelier-classic-crystal-off_nabtiw.jpg", "isNew": false, "isQuickShip": false, "isSample": false, "imageOn": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988151/chandelier-classic-crystal-on_hkp6bq.jpg"}, {"id": "product-07", "name": "Wall Sconce Modern Crystal", "price": 525, "category": "Sconce", "image": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988139/wall-sconce-modern-crystal-off_orlivj.jpg", "href": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988139/wall-sconce-modern-crystal-off_orlivj.jpg", "isNew": false, "isQuickShip": false, "isSample": false, "imageOn": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988143/wall-sconce-modern-crystal-on_kytbvm.jpg"}, {"id": "product-08", "name": "Wall Sconce Double Cylinder Chrome", "price": 425, "category": "Sconce", "image": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988137/wall-sconce-double-cylinder-chrome-off_kpeo5z.jpg", "href": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988137/wall-sconce-double-cylinder-chrome-off_kpeo5z.jpg", "isNew": false, "isQuickShip": false, "isSample": false, "imageOn": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988133/wall-sconce-double-cylinder-chrome-on_uqqfrl.jpg"}, {"id": "product-09", "name": "Wall Sconce Vintage Glass", "price": 1850, "category": "Sconce", "image": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988136/wall-sconce-vintage-glass-off_hodni0.jpg", "href": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988136/wall-sconce-vintage-glass-off_hodni0.jpg", "isNew": false, "isQuickShip": false, "isSample": false, "imageOn": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988144/wall-sconce-vintage-glass-on_vwcg2u.jpg"}, {"id": "product-10", "name": "Wall Sconce Swingarm Metal", "price": 4850, "category": "Sconce", "image": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988136/wall-sconce-swingarm-metal-off_aqgnwl.jpg", "href": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988136/wall-sconce-swingarm-metal-off_aqgnwl.jpg", "isNew": false, "isQuickShip": false, "isSample": false, "imageOn": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988135/wall-sconce-swingarm-metal-on_hgh7wx.jpg"}, {"id": "product-11", "name": "Wall Cage Industrial Metal", "price": 220, "category": "Sconce", "image": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988135/wall-cage-industrial-metal-off_y7jtav.jpg", "href": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988135/wall-cage-industrial-metal-off_y7jtav.jpg", "isNew": false, "isQuickShip": false, "isSample": false, "imageOn": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988141/wall-cage-industrial-metal-on_mlsv1v.jpg"}, {"id": "product-12", "name": "Pendant Triple Bulb", "price": 2150, "category": "Pendant", "image": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988135/pendant-triple-bulb-off_rxdelr.jpg", "href": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988135/pendant-triple-bulb-off_rxdelr.jpg", "isNew": false, "isQuickShip": false, "isSample": false, "imageOn": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988141/pendant-triple-bulb-on_tgcd2v.jpg"}, {"id": "product-13", "name": "Chandelier Branch Metal", "price": 5000, "category": "Chandelier", "image": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988134/chandelier-branch-metal-off_rbsvf9.jpg", "href": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988134/chandelier-branch-metal-off_rbsvf9.jpg", "isNew": false, "isQuickShip": false, "isSample": false, "imageOn": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988140/chandelier-branch-metal-on_x2i6pk.jpg"}, {"id": "product-14", "name": "Pendant Cluster Crystal", "price": 700, "category": "Pendant", "image": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988133/pendant-cluster-crystal-off_nkpa3a.jpg", "href": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988133/pendant-cluster-crystal-off_nkpa3a.jpg", "isNew": false, "isQuickShip": false, "isSample": false, "imageOn": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988145/pendant-cluster-crystal-on_xb1pss.jpg"}, {"id": "product-15", "name": "Ceiling Flushmount Floral Crystal", "price": 2300, "category": "Flush Mount", "image": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988132/ceiling-flushmount-floral-crystal-off_zdkmg3.jpg", "href": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988132/ceiling-flushmount-floral-crystal-off_zdkmg3.jpg", "isNew": false, "isQuickShip": false, "isSample": false, "imageOn": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988139/ceiling-flushmount-floral-crystal-on_dctfo7.jpg"}, {"id": "product-16", "name": "Ceiling Flushmount Crystal", "price": 2500, "category": "Flush Mount", "image": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988132/ceiling-flushmount-crystal-off_hrcoka.jpg", "href": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988132/ceiling-flushmount-crystal-off_hrcoka.jpg", "isNew": false, "isQuickShip": false, "isSample": false, "imageOn": "https://res.cloudinary.com/dfedn2xsg/image/upload/v1791988138/ceiling-flushmount-crystal-on_dq7hlj.jpg"}];
+const money = value => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2}).format(value);
+const safe = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const list = document.querySelector('.products__list');
+list.innerHTML = catalogProducts.map((p,i)=>`<li class="products__item" data-id="${safe(p.id)}" data-price="${p.price}" data-name="${safe(p.name)}" data-cover="${safe(p.image)}" data-light-image="${safe(p.image)}" data-dark-image="${safe(p.imageOn)}" data-category="${safe(p.category)}" data-new="${p.isNew}" data-quickship="${p.isQuickShip}" data-sample="${p.isSample}"><div class="products__images"><a class="products__product-link" href="${safe(p.href)}" target="_blank" rel="noreferrer" aria-label="View ${safe(p.name)} image"><img class="products__main-image" src="${safe(p.image)}" alt="${safe(p.name)}" width="900" height="1125" loading="${i<4?'eager':'lazy'}" decoding="async"><img class="products__theme-image" src="${safe(p.imageOn)}" alt="" aria-hidden="true" width="900" height="1125" loading="${i<4?'eager':'lazy'}" decoding="async"></a><div class="products__gallery" aria-hidden="true"><img class="products__gallery-item" src="${safe(p.image)}" alt="" width="900" height="1125"></div><button type="button" class="products__cta" aria-label="Add ${safe(p.name)} to cart">+</button></div><div class="products__meta"><div class="products__name-row"><a class="products__name" href="${safe(p.href)}" target="_blank" rel="noreferrer">${safe(p.name)}</a></div><span class="products__price">From ${money(p.price)}</span></div></li>`).join('');
+const allCards=[...document.querySelectorAll('.products__item')];
+const categorySidebar=document.querySelector('.category-sidebar');
+const mobileCategories=document.querySelector('.mobile-categories');
+mobileCategories.innerHTML=categorySidebar.innerHTML;
+const categoryButtons=[...document.querySelectorAll('.category-link'),...mobileCategories.querySelectorAll('.category-link')];
+const titleText=(button,key)=>key==='lighting'?'All Lighting':button.textContent.trim().replace(/^\+\s*/, '');
+const state={category:'all',title:'All Products',query:''};
+const filterPanel=document.querySelector('.filter-panel');
+const searchPanel=document.querySelector('.search-panel');
+const searchInput=document.querySelector('#product-search');
+const cart=document.querySelector('.cart');
+const cartItems=[];
+let lastOpener=null;
+function updateCatalog(){const newOnly=document.querySelector('#new-only').checked,quickOnly=document.querySelector('#quick-only').checked,q=state.query.toLowerCase();let shown=allCards.filter(card=>{const p=catalogProducts.find(item=>item.id===card.dataset.id);const c=state.category.toLowerCase();const categoryMatch=c==='all'||c==='lighting'||c==='collections'||(c==='new'&&card.dataset.new==='true')||(c==='quick'&&card.dataset.quickship==='true')||(c==='sample'&&card.dataset.sample==='true')||(c!=='new'&&c!=='quick'&&c!=='sample'&&(p.category.toLowerCase().includes(c)||p.name.toLowerCase().includes(c)));return categoryMatch&&(!newOnly||card.dataset.new==='true')&&(!quickOnly||card.dataset.quickship==='true')&&(!q||`${p.name} ${p.category}`.toLowerCase().includes(q));});const sort=document.querySelector('#sort-products').value;if(sort==='price-ascending')shown.sort((a,b)=>+a.dataset.price-+b.dataset.price);if(sort==='price-descending')shown.sort((a,b)=>+b.dataset.price-+a.dataset.price);if(sort==='name')shown.sort((a,b)=>a.dataset.name.localeCompare(b.dataset.name));allCards.forEach(card=>card.hidden=!shown.includes(card));if(sort!=='featured')shown.forEach(card=>list.append(card));else catalogProducts.forEach(p=>{const card=allCards.find(item=>item.dataset.id===p.id);if(card)list.append(card)});document.querySelectorAll('.product-count').forEach(el=>el.textContent=shown.length);document.querySelector('#catalog-title').childNodes[0].textContent=state.title;document.querySelector('#mobile-catalog-title').childNodes[0].textContent=state.title;document.querySelector('.mobile-category-label').textContent=`+ ${state.title}`;document.querySelector('.empty-results').hidden=shown.length>0;}
+categoryButtons.forEach(button=>button.addEventListener('click',()=>{state.category=button.dataset.filter;state.title=titleText(button,state.category);categoryButtons.forEach(item=>item.classList.toggle('is-active',item.dataset.filter===state.category));mobileCategories.hidden=true;document.querySelector('.mobile-category-toggle').setAttribute('aria-expanded','false');updateCatalog()}));
+document.querySelectorAll('.filter-toggle').forEach(button=>button.addEventListener('click',()=>{filterPanel.hidden=!filterPanel.hidden;document.querySelectorAll('.filter-toggle').forEach(el=>el.setAttribute('aria-expanded',String(!filterPanel.hidden)))}));
+document.querySelector('#sort-products').addEventListener('change',updateCatalog);document.querySelector('#new-only').addEventListener('change',updateCatalog);document.querySelector('#quick-only').addEventListener('change',updateCatalog);
+document.querySelector('.mobile-category-toggle').addEventListener('click',event=>{mobileCategories.hidden=!mobileCategories.hidden;event.currentTarget.setAttribute('aria-expanded',String(!mobileCategories.hidden))});
+document.querySelectorAll('.view-controls button').forEach(button=>button.addEventListener('click',()=>{const content=document.querySelector('.catalog-content');content.classList.remove('view-small','view-medium','view-large');content.classList.add(`view-${button.dataset.view}`);document.querySelectorAll('.view-controls button').forEach(item=>item.classList.toggle('is-active',item===button))}));
+function switchProductImages(dark){allCards.forEach(card=>{const image=dark?card.dataset.darkImage:card.dataset.lightImage;card.querySelectorAll('.products__product-link,.products__name').forEach(link=>{link.href=image})})}
+document.querySelectorAll('.theme-toggle').forEach(button=>button.addEventListener('click',()=>{const dark=document.body.dataset.theme!=='dark';document.body.dataset.theme=dark?'dark':'light';switchProductImages(dark);document.querySelectorAll('.theme-toggle').forEach(el=>{el.setAttribute('aria-pressed',String(dark));el.setAttribute('aria-label',`Switch to ${dark?'light':'dark'} theme`)});document.querySelectorAll('.theme-label').forEach(el=>el.textContent=dark?'Dark:':'Light:')}));
+document.querySelector('.search-toggle').addEventListener('click',event=>{searchPanel.hidden=!searchPanel.hidden;event.currentTarget.setAttribute('aria-expanded',String(!searchPanel.hidden));if(!searchPanel.hidden)searchInput.focus()});document.querySelector('.search-close').addEventListener('click',()=>{searchPanel.hidden=true;document.querySelector('.search-toggle').setAttribute('aria-expanded','false');searchInput.value='';state.query='';updateCatalog()});searchInput.addEventListener('input',()=>{state.query=searchInput.value.trim();updateCatalog()});
+const menuToggle=document.querySelector('.menu-toggle'),mobileMenu=document.querySelector('.mobile-menu');menuToggle.addEventListener('click',()=>{mobileMenu.hidden=!mobileMenu.hidden;menuToggle.setAttribute('aria-expanded',String(!mobileMenu.hidden));menuToggle.textContent=mobileMenu.hidden?'Menu':'Close'});mobileMenu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{mobileMenu.hidden=true;menuToggle.textContent='Menu';menuToggle.setAttribute('aria-expanded','false')}));
+function renderCart(){const count=cartItems.reduce((sum,item)=>sum+item.quantity,0);document.querySelector('.cart-count').textContent=count;document.querySelector('.mobile-cart-count').textContent=count;document.querySelector('.cart-empty').hidden=cartItems.length>0;document.querySelector('.cart-items').innerHTML=cartItems.map(item=>`<article class="cart-item" data-item="${safe(item.id)}"><div class="cart-item__visual"><img class="cart-item__img cart-item__img--off" src="${safe(item.lightImage)}" alt=""><img class="cart-item__img cart-item__img--on" src="${safe(item.darkImage)}" alt=""></div><div class="cart-item__details"><span class="cart-item__details-title">${safe(item.name)}</span><button class="cart-item__remove-btn" data-remove="${safe(item.id)}">Remove</button><div class="cart-item__details-wrap"><span class="cart-item__details-label">Quantity</span><div class="cart-item__details-actions"><button data-change="-1" data-id="${safe(item.id)}" aria-label="Remove one ${safe(item.name)}">?</button><span class="cart-item__quantity">${item.quantity}</span><button data-change="1" data-id="${safe(item.id)}" aria-label="Add one ${safe(item.name)}">+</button></div><span class="cart-item__details-price">${money(item.price)}</span></div></div></article>`).join('');document.querySelector('.cart-total__amount').textContent=money(cartItems.reduce((sum,item)=>sum+item.price*item.quantity,0));}
+function openCart(opener){lastOpener=opener;cart.classList.add('is-open');cart.setAttribute('aria-hidden','false');document.body.classList.add('cart-open');setTimeout(()=>document.querySelector('.cart__inner-close').focus(),350)}function closeCart(){cart.classList.remove('is-open');document.body.classList.remove('cart-open');setTimeout(()=>cart.setAttribute('aria-hidden','true'),560);lastOpener?.focus()}
+document.querySelectorAll('.cart-button').forEach(button=>button.addEventListener('click',()=>openCart(button)));document.querySelector('.cart__inner-close').addEventListener('click',closeCart);document.querySelector('[data-cart-close]').addEventListener('click',closeCart);
+document.querySelector('.cart-items').addEventListener('click',event=>{const remove=event.target.closest('[data-remove]');if(remove){const index=cartItems.findIndex(item=>item.id===remove.dataset.remove);if(index>=0)cartItems.splice(index,1);renderCart();return}const change=event.target.closest('[data-change]');if(change){const item=cartItems.find(entry=>entry.id===change.dataset.id);if(item){item.quantity+=Number(change.dataset.change);if(item.quantity<1)cartItems.splice(cartItems.indexOf(item),1);renderCart()}}});
+list.addEventListener('click',event=>{const button=event.target.closest('.products__cta');if(!button)return;const card=button.closest('.products__item'),id=card.dataset.id;let item=cartItems.find(product=>product.id===id);if(item)item.quantity++;else cartItems.push({id,name:card.dataset.name,price:+card.dataset.price,lightImage:card.dataset.lightImage,darkImage:card.dataset.darkImage,quantity:1});renderCart();const img=card.querySelector(document.body.dataset.theme==='dark'?'.products__theme-image':'.products__main-image'),from=img.getBoundingClientRect(),to=document.querySelector('.cart-button:not(.mobile-cart-button)').getBoundingClientRect(),fly=img.cloneNode();fly.style.cssText=`position:fixed;z-index:120;left:${from.left}px;top:${from.top}px;width:${from.width}px;height:${from.height}px;object-fit:cover;pointer-events:none`;document.body.append(fly);fly.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${to.left+to.width/2-from.left-from.width/2}px,${to.top+to.height/2-from.top-from.height/2}px) scale(.08)`,opacity:.25}],{duration:700,easing:'cubic-bezier(.2,.7,.25,1)'}).finished.finally(()=>fly.remove());});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'){if(cart.classList.contains('is-open'))closeCart();filterPanel.hidden=true;mobileCategories.hidden=true;searchPanel.hidden=true;mobileMenu.hidden=true;menuToggle.textContent='Menu';menuToggle.setAttribute('aria-expanded','false')}});document.addEventListener('click',event=>{if(!event.target.closest('.filter-control')&&!event.target.closest('.filter-toggle')&&!event.target.closest('#filter-panel'))filterPanel.hidden=true;if(!event.target.closest('.mobile-catalog-tools'))mobileCategories.hidden=true});
+updateCatalog();
+</script>
+</body>
+</html>
