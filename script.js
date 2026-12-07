@@ -1,4 +1,3 @@
-const fullscreenButton = document.querySelector('.fullscreen-button');
 const detailView = document.querySelector('.detail-view');
 const detailTitle = document.querySelector('#service-detail-title');
 const detailVisual = document.querySelector('#service-detail-visual');
@@ -543,26 +542,6 @@ window.addEventListener('popstate', () => {
 
 const initialDetail = detailRouteFromHash();
 if (initialDetail) renderDetail(initialDetail.id, initialDetail.type);
-
-fullscreenButton?.addEventListener('click', async () => {
-  try {
-    if (!document.fullscreenElement) {
-      await document.documentElement.requestFullscreen();
-      fullscreenButton.setAttribute('aria-label', 'Exit full screen');
-      fullscreenButton.setAttribute('title', 'Exit full screen');
-    } else {
-      await document.exitFullscreen();
-    }
-  } catch {
-    // Fullscreen is unavailable in some embedded previews; the page remains usable.
-  }
-});
-
-document.addEventListener('fullscreenchange', () => {
-  const isFullscreen = Boolean(document.fullscreenElement);
-  fullscreenButton?.setAttribute('aria-label', isFullscreen ? 'Exit full screen' : 'Toggle full screen');
-  fullscreenButton?.setAttribute('title', isFullscreen ? 'Exit full screen' : 'Toggle full screen');
-});
 
 const navLinks = [...document.querySelectorAll('.nav-link')];
 if (window.location.pathname.toLowerCase().endsWith('/about.html') && window.location.hash === '#contact') {

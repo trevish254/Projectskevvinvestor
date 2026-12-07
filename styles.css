@@ -133,6 +133,7 @@ body.detail-open .sidebar, body.detail-open .content { display: none; }
 body.detail-open .detail-view { position: fixed; inset: 0; z-index: 5; display: grid; grid-template-columns: 1fr 1fr; height: 100dvh; background: var(--paper); }
 .detail-left { display: flex; min-width: 0; height: 100dvh; flex-direction: column; background: var(--gallery); }
 .detail-header { display: flex; min-height: 44px; align-items: center; justify-content: space-between; padding: 0 16px; border-bottom: 1px solid var(--line); background: var(--paper); }
+.detail-header .menu-toggle { display: none; }
 .detail-brand, .collection-back { text-decoration: none; }
 .collection-back { color: #555; }
 .detail-hero { display: grid; min-height: 0; flex: 1; place-items: center; overflow: hidden; }
@@ -202,16 +203,24 @@ body.detail-open .detail-view { position: fixed; inset: 0; z-index: 5; display: 
   .content { min-height: 100vh; margin: 0; padding: 0 8px 32px; background: #e9edf4; }
   .about-content { padding: 0 8px 32px; }
   .mobile-header {
+    position: sticky;
+    top: 0;
+    z-index: 12;
     display: flex;
     align-items: center;
     justify-content: space-between;
     height: 52px;
     padding: 0 14px;
+    border-bottom: 1px solid var(--line);
     background: var(--paper);
   }
   .mobile-header > a { font-size: 14px; text-decoration: none; }
-  .fullscreen-button { display: grid; width: 28px; height: 28px; place-items: center; padding: 4px; border: 0; background: transparent; color: #222; cursor: pointer; }
-  .fullscreen-button svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+  .menu-toggle { display: grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center; padding: 6px; border: 0; background: transparent; color: #222; cursor: pointer; }
+  .detail-header .menu-toggle { display: grid; }
+  .menu-toggle svg { display: block; width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+  body.mobile-menu-open { overflow: hidden; }
+  body.mobile-menu-open::before { position: fixed; z-index: 9; inset: 52px 0 0; background: rgb(20 20 20 / 28%); content: ""; }
+  body.mobile-menu-open .sidebar { position: fixed; z-index: 11; inset: 52px auto 0 0; display: flex; width: min(338px, 86vw); height: calc(100dvh - 52px); overflow-y: auto; border-right: 1px solid var(--line); background: var(--paper); box-shadow: 12px 0 32px rgb(0 0 0 / 10%); }
   .hero-section { min-height: 0; grid-template-columns: 1fr; gap: 36px; padding: 22px 18px 20px; border-radius: 0 0 9px 9px; }
   .hero-copy { min-height: 390px; }
   .hero-kicker { align-items: flex-start; font-size: 9px; }
@@ -502,7 +511,7 @@ body.detail-open .detail-view { position: fixed; inset: 0; z-index: 5; display: 
 
 @media (max-width: 680px) {
   .investor-page .content { padding: 0; }
-  .investor-page .mobile-header { position: relative; z-index: 2; }
+  .investor-page .mobile-header { position: sticky; top: 0; z-index: 12; }
   .investor-hero { min-height: calc(100svh - 52px); padding: 24px 18px 34px; }
   .investor-topbar { grid-template-columns: 1fr auto; row-gap: 13px; }
   .investor-status { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; font-size: 9px; }
@@ -584,8 +593,9 @@ body.detail-open .detail-view { position: fixed; inset: 0; z-index: 5; display: 
 @media (max-width: 680px) {
   .home-page .sidebar { display: none; }
   .home-page .content { margin: 0; padding: 0 8px 32px; }
-  .home-page .hero-section { min-height: 100svh; grid-template-columns: 53% 47%; gap: 0; padding: 0; border-radius: 0; }
-  .hero-left, .hero-right { min-height: 100svh; }
+  .home-page .mobile-header { display: flex; }
+  .home-page .hero-section { min-height: calc(100svh - 52px); grid-template-columns: 53% 47%; gap: 0; padding: 0; border-radius: 0; }
+  .hero-left, .hero-right { min-height: calc(100svh - 52px); }
   .hero-title { top: 5%; left: 5%; font-size: clamp(39px, 10.6vw, 68px); }
   .hero-side-note { top: 37%; right: 5%; width: 42%; font-size: clamp(7px, 1.8vw, 10px); }
   .hero-edition { bottom: 19%; left: 5%; font-size: clamp(6px, 1.45vw, 8px); }
@@ -982,4 +992,9 @@ body.detail-open .detail-view { position: fixed; inset: 0; z-index: 5; display: 
   .risk-mitigation-row p { font-size: 10px; }
   .risk-conclusion-footer { grid-template-columns: 1fr; gap: 14px; padding-top: 23px; }
   .risk-conclusion-footer p { font-size: 11px; }
+}
+
+@media (max-width: 680px) {
+  body.mobile-menu-open,
+  body.detail-open.mobile-menu-open { overflow: hidden; }
 }
