@@ -1,3 +1,6 @@
+const downloadPdfButton = document.querySelector('#investor-download-pdf');
+downloadPdfButton?.addEventListener('click', () => window.print());
+
 const advantageSteps = [...document.querySelectorAll('.advantage-step[data-advantage]')];
 const advantageScenes = [...document.querySelectorAll('.advantage-scene[data-scene]')];
 const advantageLabel = document.querySelector('#advantage-visual-label');
