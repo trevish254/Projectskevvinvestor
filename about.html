@@ -80,7 +80,7 @@
           <h2>Contact</h2>
           <p>Tell us a little about the project or idea you have in mind. If you prefer to reach us directly, our contact details are in the footer.</p>
         </div>
-        <form class="contact-form">
+        <form class="contact-form" action="/api/contact" method="post">
           <label for="contact-name">Name</label>
           <input id="contact-name" name="name" type="text" placeholder="Your full name" autocomplete="name" required />
 
@@ -98,6 +98,11 @@
 
           <label for="contact-message">Message</label>
           <textarea id="contact-message" name="message" placeholder="Tell us about your project, goals, or timeline." required></textarea>
+
+          <div class="contact-honeypot" aria-hidden="true">
+            <label for="contact-website">Leave this field empty</label>
+            <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
 
           <button type="submit">Submit</button>
           <p class="form-status" aria-live="polite"></p>

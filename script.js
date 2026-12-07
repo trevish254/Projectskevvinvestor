@@ -701,16 +701,40 @@ navLinks.forEach((link) => {
   });
 });
 
-document.querySelector('.contact-form')?.addEventListener('submit', (event) => {
+document.querySelector('.contact-form')?.addEventListener('submit', async (event) => {
   event.preventDefault();
   const form = event.currentTarget;
-  const formData = new FormData(form);
-  const subject = `[${formData.get('subject')}] Message from ${formData.get('name')}`;
-  const body = `From: ${formData.get('name')} (${formData.get('email')})\n\n${formData.get('message')}`;
   const status = form.querySelector('.form-status');
+  const submitButton = form.querySelector('[type="submit"]');
+  const formData = new FormData(form);
+  const payload = Object.fromEntries(formData.entries());
 
-  if (status) status.textContent = 'Opening your email app with the message ready to send.';
-  window.location.href = `mailto:semanticground@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  if (status) status.textContent = 'Sending your message…';
+  if (submitButton) {
+    submitButton.disabled = true;
+    submitButton.textContent = 'Sending…';
+  }
+
+  try {
+    const response = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const result = await response.json().catch(() => ({}));
+
+    if (!response.ok) throw new Error(result.error || 'Your message could not be sent. Please try again.');
+
+    form.reset();
+    if (status) status.textContent = 'Thanks. Your message has been sent.';
+  } catch (error) {
+    if (status) status.textContent = error.message || 'Your message could not be sent. Please try again.';
+  } finally {
+    if (submitButton) {
+      submitButton.disabled = false;
+      submitButton.textContent = 'Submit';
+    }
+  }
 });
 
 const artworkDialog = document.querySelector('.artwork-dialog');

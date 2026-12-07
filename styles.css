@@ -186,6 +186,8 @@ body.detail-open .detail-view { position: fixed; inset: 0; z-index: 5; display: 
 .contact-form input:focus-visible, .contact-form select:focus-visible, .contact-form textarea:focus-visible { outline: 1px solid #777; }
 .contact-form button { height: 40px; border: 1px solid #dedede; border-radius: 9px; background: #f7f7f7; color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
 .contact-form button:hover { background: #ededed; }
+.contact-form button:disabled { cursor: wait; opacity: .65; }
+.contact-honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .form-status { min-height: 16px; margin: 8px 0 0; font-size: 12px; }
 
 @media (min-width: 681px) and (max-width: 1000px) {
