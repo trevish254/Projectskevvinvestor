@@ -256,6 +256,66 @@ const projects = [
       ['03 / Manage', 'Balance a reflective interior', ['Glass, mixed daylight, warm surfaces, and a narrow walkway call for steady framing and consistent exposure across the looks.']]
     ]
   },
+  {
+    id: 'menswear-office-look',
+    title: 'Menswear Office Look',
+    mediaAlt: 'Model in a dark suit and patterned teal tie in a glass-fronted office setting',
+    metadata: [['Project', 'Menswear fashion feature'], ['Setting', 'Glass-fronted office interior'], ['Cut', '10.90 seconds · portrait video']],
+    paragraphs: [
+      'A concise menswear feature built around a dark suit, white shirt, and vivid teal tie. The coverage moves from a posed portrait into close views of the tie, jacket, and belt.',
+      'The teal pattern gives the look a clear color anchor against the neutral office backdrop.'
+    ],
+    capabilities: [
+      ['01 / Frame', 'Lead with the full silhouette', ['A clean full-length view helps viewers read the fit before the sequence moves closer.']],
+      ['02 / Detail', 'Use the tie as a visual anchor', ['Close coverage of the tie, lapel, shirt, and belt turns the outfit into a short product story.']],
+      ['03 / Refine', 'Clean up the transition', ['The opening has visible ghosting. If it is not intentional, a clean portrait and controlled detail shots would give the edit a more polished start.']]
+    ]
+  },
+  {
+    id: 'formalwear-editorial-teaser',
+    title: 'Formalwear Editorial Teaser',
+    mediaAlt: 'Editorial fashion teaser featuring a flowing pale blush gown',
+    metadata: [['Project', 'Formalwear editorial teaser'], ['Visual', 'Pale blush gown · portrait and full-length'], ['Cut', '2.58 seconds · portrait video']],
+    paragraphs: [
+      'A brief fashion visual that moves between the flowing silhouette of a pale blush gown and a closer portrait, with Projectskevv Creatives branding.',
+      'The polished, composed imagery reads as a designed or AI-assisted fashion plate. The production method should be confirmed before presenting it as live-action footage.'
+    ],
+    capabilities: [
+      ['01 / Shape', 'Keep the gown in focus', ['Full-length and portrait views make the garment’s silhouette and styling the central idea.']],
+      ['02 / Maintain', 'Keep visual details consistent', ['Face, fabric, hem, and sleeve details need to stay coherent as the composition changes.']],
+      ['03 / Edit', 'Use the cut as a teaser', ['At 2.58 seconds, this plays best as a brief opener or transition sting alongside longer campaign coverage.']]
+    ]
+  },
+  {
+    id: 'outdoor-streetwear-lookbook',
+    title: 'Outdoor Streetwear Lookbook',
+    mediaAlt: 'Models presenting blue and denim streetwear on an outdoor commercial walkway',
+    metadata: [['Project', 'Outdoor streetwear lookbook'], ['Setting', 'Commercial walkway'], ['Cut', '14.88 seconds · portrait video']],
+    paragraphs: [
+      'A street-style fashion feature using a broad outdoor walkway as a casual runway. Blue and denim-led looks move between full-body views and closer outfit details.',
+      'The public setting gives the clothes an everyday context, while the darker building and planters frame the models.'
+    ],
+    capabilities: [
+      ['01 / Locate', 'Use the walkway as a runway', ['A wide establishing shot gives viewers a sense of place before the camera moves closer to the outfits.']],
+      ['02 / Cover', 'Keep each look readable', ['Consistent camera height and distance help the edit compare the outfits without losing full-body coverage.']],
+      ['03 / Manage', 'Work with changing daylight', ['Hard sun, deep entrance shadows, pedestrians, and background activity can compete with the model and shift exposure.']]
+    ]
+  },
+  {
+    id: 'foton-pickup-walkaround',
+    title: 'Foton Pickup Walkaround',
+    mediaAlt: 'Presenter-led walkaround of a blue Foton pickup at a vehicle lot, including engine-bay detail',
+    metadata: [['Project', 'Automotive walkaround'], ['Subject', 'Blue Foton pickup'], ['Cut', '35.24 seconds · portrait video']],
+    paragraphs: [
+      'A presenter-led vehicle feature that moves from an introduction in the lot to exterior details and an open-hood engine view.',
+      'The sequence has the shape of a practical sales walkaround: establish the vehicle, show the body and front end, then get closer to the mechanical detail.'
+    ],
+    capabilities: [
+      ['01 / Introduce', 'Connect presenter and vehicle', ['A short introduction sets up the walkaround and gives the audience a person to follow through the feature.']],
+      ['02 / Demonstrate', 'Move from exterior to engine', ['A clear order—three-quarter hero, front and side details, then engine bay—helps viewers understand what each shot is showing.']],
+      ['03 / Control', 'Manage a bright, busy lot', ['Hard sunlight, reflections in the paint, nearby vehicles, signage, and possible wind or traffic noise are the main on-location considerations.']]
+    ]
+  }
 ];
 let lastServiceTrigger = null;
 let detailReturnScrollY = 0;
@@ -570,7 +630,11 @@ const featuredArchiveDetails = [
   ['Real estate · Nairobi, Kenya', '3D visualization · apartment selector', 'Interactive property showcase'],
   ['Lighting · Brooklyn, New York', 'E-commerce · product catalog', 'Product lighting showcase'],
   ['AI assistant · Morphosis AI Studio', 'Research · writing · team workspace', 'Conversational project tools'],
-  ['Fashion · interior lookbook', 'Two contrasting styled looks', 'Portrait video · 22 sec']
+  ['Fashion · interior lookbook', 'Two contrasting styled looks', 'Portrait video · 22 sec'],
+  ['Menswear · office editorial', 'Suit and accessory details', 'Portrait video · 11 sec'],
+  ['Formalwear · editorial teaser', 'Blush gown and portrait', 'Portrait video · 3 sec'],
+  ['Streetwear · outdoor lookbook', 'Blue and denim styling', 'Portrait video · 15 sec'],
+  ['Automotive · Foton pickup', 'Exterior and engine walkaround', 'Portrait video · 35 sec']
 ];
 
 document.querySelectorAll('.archive-item').forEach((item, index) => {
