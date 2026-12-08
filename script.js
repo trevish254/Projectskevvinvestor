@@ -7,6 +7,9 @@ const detailDescription = document.querySelector('#service-detail-description');
 const detailCapabilities = document.querySelector('#service-detail-capabilities');
 const detailSectionHeading = document.querySelector('#service-detail-capabilities-heading');
 const detailAboutHeading = document.querySelector('#service-detail-heading');
+const projectImageGallery = document.querySelector('#project-detail-gallery');
+const projectImageGalleryGrid = document.querySelector('#project-detail-gallery-grid');
+const projectImageGalleryHeading = document.querySelector('#project-detail-gallery-heading');
 const featuredVideo = document.querySelector('#featured-project-video');
 const featuredVideoAudio = document.querySelector('#featured-video-audio');
 const featuredAudioTrack = document.querySelector('#featured-project-audio');
@@ -241,6 +244,81 @@ const projects = [
       ['03 / Project flow', 'Make it easier to move forward', [
         'By bringing service information and collaboration into one experience, the portal helps everyone understand what is happening and what comes next.'
       ]]
+    ]
+  },
+  {
+    id: 'superpower-health',
+    title: 'Superpower Health',
+    mediaAlt: 'Superpower health app dashboard with daily health metrics, wellness features, records, and sharing tools',
+    metadata: [['Product', 'Mobile health and wellness app'], ['UX focus', 'Daily health insights and personal records'], ['Visual system', 'Soft gradients and clear metric cards']],
+    paragraphs: [
+      'Superpower is a health app concept designed to make personal health information feel approachable and useful in everyday life. The screens bring a daily overview, activity, health records, and sharing into a single visual language.',
+      'The design pairs quiet, soft-focus backgrounds with high-contrast metric cards. That contrast gives key numbers a clear place to land while keeping the overall experience calm. The central challenge is making several kinds of health information feel connected without turning the home screen into a wall of data.'
+    ],
+    gallery: [
+      ...Array.from({ length: 7 }, (_, index) => ({
+        src: `ASSETS/UIUX/superpower-${String(index + 2).padStart(2, '0')}.jpg`,
+        alt: [
+          'Daily activity progress and health status',
+          'A personal wellness feature presented in the app',
+          'Health record upload and connection controls',
+          'Metric cards arranged in the dashboard',
+          'Health overview shown in a hand-held device',
+          'A shareable wellness prompt',
+          'Detailed dashboard view on a phone'
+        ][index]
+      })),
+      { type: 'video', src: 'ASSETS/UIUX/superpower-health-app.mp4', alt: 'Short animated preview of the Superpower health dashboard' }
+    ],
+    capabilities: [
+      ['01 / Orient', 'Start with a calm daily snapshot', ['A focused overview helps people see how they are doing before they move into specific records or metrics.']],
+      ['02 / Understand', 'Make the numbers feel human', ['Rounded cards and soft color shifts separate metric groups and make the data easier to scan without making the interface feel clinical.']],
+      ['03 / Continue', 'Connect tracking to action', ['Records, activity, and sharing features extend the experience beyond a single dashboard, helping health information stay useful across the day.']]
+    ]
+  },
+  {
+    id: 'runaway-training',
+    title: 'RunAway Training',
+    mediaAlt: 'RunAway running app showing a route map, marathon distance, pace, and training metrics',
+    metadata: [['Product', 'Running and marathon training app'], ['UX focus', 'Training plans, route tracking, and progress'], ['Visual system', 'Luminous gradients and map-led metrics']],
+    paragraphs: [
+      'RunAway is a marathon training app concept that turns a long-term goal into a daily practice. Its interface brings route, distance, pace, and progress together so runners can move from preparing for a session to understanding how it went.',
+      'The soft, luminous palette gives the metrics a sense of energy, while the route line keeps the experience grounded in the run itself. The design challenge is balancing motivation with useful detail: the next step should feel clear, while deeper training data remains easy to find.'
+    ],
+    gallery: Array.from({ length: 10 }, (_, index) => ({
+      src: `ASSETS/UIUX/runaway-${String(index + 2).padStart(2, '0')}.jpg`,
+      alt: [
+        'RunAway training progress shown on a phone',
+        'A route map and distance summary',
+        'Workout summary with pace and duration',
+        'Training metrics in a soft-gradient card system',
+        'A close view of route progress',
+        'Recovery and health balance indicators',
+        'RunAway app displayed across two phones',
+        'A marathon distance and route card',
+        'Running dashboard shown in a hand-held phone',
+        'Training overview with the route map in focus'
+      ][index]
+    })),
+    capabilities: [
+      ['01 / Prepare', 'Turn a big goal into a plan', ['Training becomes easier to follow when a marathon goal is translated into clear, manageable sessions.']],
+      ['02 / Track', 'Keep the run in view', ['The route and live metrics work together to show where the runner is and how the effort is progressing.']],
+      ['03 / Reflect', 'Make progress visible', ['After a session, distance, pace, and other signals can help runners understand their effort and build confidence over time.']]
+    ]
+  },
+  {
+    id: 'vexto-fleet',
+    title: 'Vexto Fleet',
+    mediaAlt: 'Vexto fleet app concept moving from a vehicle overview through damage documentation to a structured crash report',
+    metadata: [['Product', 'Fleet monitoring and incident reporting concept'], ['UX focus', 'Fast, structured vehicle damage capture'], ['Sequence', 'Locate · document · submit']],
+    paragraphs: [
+      'Vexto imagines a fleet workspace where an incident can be reported from the same place a team monitors its vehicles. The short screen sequence moves from a vehicle overview into damage documentation and a structured crash report.',
+      'The design story is about reducing the effort and uncertainty that follow an incident. Clear prompts, visual damage cues, and a step-by-step report give drivers a route through the task, while giving fleet teams a more consistent record to review. The key UX challenge is gathering useful evidence quickly without overwhelming someone at a stressful moment.'
+    ],
+    capabilities: [
+      ['01 / Locate', 'Start with the vehicle context', ['A fleet overview helps the driver or operator identify the relevant vehicle before opening an incident report.']],
+      ['02 / Document', 'Make damage easier to describe', ['Guided prompts and visual damage references can help people capture the condition of a vehicle in a consistent way.']],
+      ['03 / Submit', 'Turn the report into a clear handoff', ['A structured summary keeps incident details together so the fleet team can review what happened and decide what comes next.']]
     ]
   },
   {
@@ -579,6 +657,37 @@ function renderDetail(id, type) {
     return paragraph;
   }));
 
+  if (projectImageGallery && projectImageGalleryGrid) {
+    const galleryItems = type === 'project' && Array.isArray(entry.gallery) ? entry.gallery : [];
+    projectImageGallery.hidden = galleryItems.length === 0;
+    projectImageGalleryGrid.replaceChildren();
+    if (projectImageGalleryHeading && galleryItems.length) {
+      projectImageGalleryHeading.textContent = entry.title === 'Superpower Health' || entry.title === 'RunAway Training'
+        ? 'More screens and moments'
+        : 'Project screens';
+    }
+    galleryItems.forEach((item) => {
+      const figure = document.createElement('figure');
+      if (item.type === 'video') {
+        const video = document.createElement('video');
+        video.src = item.src;
+        video.controls = true;
+        video.muted = true;
+        video.playsInline = true;
+        video.preload = 'metadata';
+        video.setAttribute('aria-label', item.alt);
+        figure.append(video);
+      } else {
+        const image = document.createElement('img');
+        image.src = item.src;
+        image.alt = item.alt;
+        image.loading = 'lazy';
+        figure.append(image);
+      }
+      projectImageGalleryGrid.append(figure);
+    });
+  }
+
   detailCapabilities.replaceChildren(...entry.capabilities.map(([label, title, description]) => {
     const row = document.createElement('div');
     const index = document.createElement('span');
@@ -652,6 +761,14 @@ serviceCards.forEach((card) => {
 document.querySelectorAll('[data-project]:not(.archive-feature)').forEach((card) => {
   card.addEventListener('click', (event) => {
     if (event.target.closest('.video-audio-toggle')) return;
+    openDetail(card.dataset.project, 'project', card);
+  });
+});
+
+document.querySelectorAll('.uiux-project-card').forEach((card) => {
+  card.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
     openDetail(card.dataset.project, 'project', card);
   });
 });
