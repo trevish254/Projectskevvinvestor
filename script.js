@@ -256,16 +256,15 @@ const projects = [
       'The design pairs quiet, soft-focus backgrounds with high-contrast metric cards. That contrast gives key numbers a clear place to land while keeping the overall experience calm. The central challenge is making several kinds of health information feel connected without turning the home screen into a wall of data.'
     ],
     gallery: [
-      ...Array.from({ length: 7 }, (_, index) => ({
+      ...Array.from({ length: 6 }, (_, index) => ({
         src: `ASSETS/UIUX/superpower-${String(index + 2).padStart(2, '0')}.jpg`,
         alt: [
           'Daily activity progress and health status',
-          'A personal wellness feature presented in the app',
-          'Health record upload and connection controls',
-          'Metric cards arranged in the dashboard',
-          'Health overview shown in a hand-held device',
-          'A shareable wellness prompt',
-          'Detailed dashboard view on a phone'
+          'Health tracker connection and activity controls',
+          'Lifestyle image introducing the wellness app',
+          'Health record upload and saved records',
+          'Health metrics presented in the dashboard',
+          'The health dashboard shown on a phone'
         ][index]
       })),
       { type: 'video', src: 'ASSETS/UIUX/superpower-health-app.mp4', alt: 'Short animated preview of the Superpower health dashboard' }
